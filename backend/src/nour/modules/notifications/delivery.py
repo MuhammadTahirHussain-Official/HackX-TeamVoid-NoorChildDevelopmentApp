@@ -13,6 +13,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from functools import lru_cache
+from typing import Any
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -37,8 +38,9 @@ log = structlog.get_logger()
 ZONE = ZoneInfo("Asia/Karachi")
 MAX_ATTEMPTS = 5
 STALE = timedelta(hours=24)
-# D-23: the first two are never dropped. The team asked for repeated reminders, so it is not counted either.
-NO_CAP = frozenset({"referral_reminder", "safety_urgent", "activity_due", "partner_check"})
+# D-23: the first two are never dropped. The team asked for the activity reminders, so they are not counted either.
+NO_CAP = frozenset({"referral_reminder", "safety_urgent", "activity_soon", "activity_due", "partner_check"})
+SOON = timedelta(minutes=30)  # how long before an activity the first reminder comes
 REMIND_EVERY = timedelta(minutes=10)
 TELL_PARTNER = 30  # minutes without any answer; after that the reminders stop
 GIVE_UP = 60
@@ -122,6 +124,9 @@ async def dispatch(
             continue
         if is_quiet(p, local):
             continue  # stays waiting until the quiet hours are over
+        if n.type == "activity_soon" and now - n.created_at >= SOON:
+            n.status = "inbox_only"  # the activity has started; the reminder for that comes by itself
+            continue
         today = await session.scalar(
             select(func.count()).where(Notification.user_id == n.user_id, Notification.sent_at >= midnight,
                                        Notification.type.not_in(NO_CAP))
@@ -164,12 +169,19 @@ async def dispatch(
     return sent
 
 
-async def _once(session: AsyncSession, member: Member, kind: str, link: str, key: str) -> None:
+async def _once(
+    session: AsyncSession,
+    member: Member,
+    kind: str,
+    link: str,
+    key: str,
+    params: dict[str, Any] | None = None,
+) -> None:
     if member.user_id is None or await session.scalar(
         select(Notification.id).where(Notification.dedupe_key == key)
     ):
         return
-    notify(session, member.user_id, kind, link=link).dedupe_key = key
+    notify(session, member.user_id, kind, link=link, params=params).dedupe_key = key
 
 
 def due_key(slot: PlanSlot, member_id: object) -> str:
@@ -217,7 +229,8 @@ async def plan_nudges(session: AsyncSession, now: datetime) -> None:
     """Every few minutes: a reminder before an activity, a gentle word after 3 quiet days, a check-in after 7 (D-23)."""
     local = now.astimezone(ZONE)
     today, clock = local.date(), local.strftime("%H:%M")
-    soon = (local + timedelta(minutes=15)).strftime("%H:%M")
+    ahead = local + SOON
+    soon = ahead.strftime("%H:%M") if ahead.date() == today else "23:59"
     rows = await session.execute(
         select(Plan, Child)
         .join(Child, Child.id == Plan.child_id).join(Household, Household.id == Child.household_id)
@@ -242,7 +255,8 @@ async def plan_nudges(session: AsyncSession, now: datetime) -> None:
                         mid in members
                         and (await preference(session, members[mid].user_id)).activity_reminders
                     ):
-                        await _once(session, members[mid], "activity_soon", "/today", f"slot:{s.id}:{mid}")
+                        key = f"soon:{s.id}:{s.start}:{mid}"  # moving the activity gives a new reminder
+                        await _once(session, members[mid], "activity_soon", "/today", key, {"time": s.start})
             await _remind(session, now, plan, members)
         if local.hour < 10 or local.hour > 20:
             continue

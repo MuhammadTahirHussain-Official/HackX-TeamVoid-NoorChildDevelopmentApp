@@ -336,6 +336,10 @@ export async function allowAi(): Promise<string | null> {
   return (await rest('POST', `/households/${household.current?.id}/consents`, { items: [item] })).error;
 }
 
+/** The fixed sentence for a notification; an early reminder also says when the activity starts. */
+export const noteText = (n: { type: string; time?: string | null }) =>
+  n.time ? t(`notify.${n.type}_at`, { time: n.time }) : t(`notify.${n.type}`);
+
 /** Open a printable page (D-39) in a new tab. The page is fetched with the caller's own sign-in. */
 export async function openPrintable(path: string): Promise<string | null> {
   const win = window.open('', '_blank');

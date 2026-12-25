@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from datetime import date, timedelta
 from typing import Any, cast
 from zoneinfo import ZoneInfo
@@ -32,6 +33,35 @@ MIN_TRIES = 5
 BATCH_CHARS, BATCHES, MESSAGE_CHARS = 3000, 4, 400
 NEED_OF = {"COM": "talking", "RDG": "talking", "PLY": "playing_with_others", "ENG": "playing_with_others",
            "REG": "behaviour", "DLS": "independence"}  # fmt: skip
+# Answers from "About your child" that point at something to practise. Everyday topics only: health and safety answers
+# belong to the fixed referral rules, private and written answers are never read here.
+HINTS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "D.word_count_band": ("talking", ("lt10",)),
+    "D.understands_simple_instructions": ("talking", ("rarely",)),
+    "E.shared_enjoyment": ("playing_with_others", ("rarely",)),
+    "E.imitation": ("playing_with_others", ("rarely",)),
+    "E.interest_in_children": ("playing_with_others", ("rarely",)),
+    "C.background_tv": ("screen_time", ("gt3h",)),
+    "G.sleep_concern": ("sleep", ("a_lot",)),
+    "G.screen_before_sleep": ("sleep", ("yes",)),
+    "H.self_feeding": ("eating", ("no",)),
+    "H.food_selectivity": ("eating", ("strong",)),
+    "H.fed_with_screen": ("eating", ("yes",)),
+    "J.toilet_training": ("toilet", ("started",)),
+    "J.daily_living_level": ("independence", ("1",)),
+}
+AT_LEAST = {"G.night_wakings": ("sleep", 3), "I.meltdowns_per_week": ("behaviour", 7)}
+
+
+def hints(answers: Iterable[tuple[str, Any]]) -> Counter[str]:
+    """How many questions point at each need. A question counts once, also when both parents say the same."""
+    found = set()
+    for code, value in answers:
+        if code in HINTS and str(value) in HINTS[code][1]:
+            found.add((code, HINTS[code][0]))
+        if code in AT_LEAST and isinstance(value, int | float) and value >= AT_LEAST[code][1]:
+            found.add((code, AT_LEAST[code][0]))
+    return Counter(need for _, need in found)
 
 
 def _share(good: Counter[str], total: Counter[str], key: str) -> float:
@@ -42,8 +72,9 @@ class Facts:
     """Counts of one month. No names, no notes, no words."""
 
     def __init__(
-        self, tries: list[tuple[str, tuple[str, ...], int, str]], logs: list[DailyLog], asked: list[str]
-    ) -> None:
+        self, tries: list[tuple[str, tuple[str, ...], int, str]], logs: list[DailyLog], asked: list[str],
+        profile: Counter[str] | None = None,
+    ) -> None:  # fmt: skip
         """`tries` holds (domain, interests of the activity, local hour, response)."""
         self.n = len(tries)
         self.good_all = sum(t[3] == "engaged" for t in tries)
@@ -65,10 +96,16 @@ class Facts:
         self.days = sum(x.meltdowns is not None for x in logs)
         self.upset = sum(x.meltdowns in ("2-3", "4+") for x in logs)
         self.asked = [a for a in asked if a in NEEDS]
+        self.profile = profile or Counter[str]()
 
     def needs(self) -> list[str]:
         """Possible main needs, the strongest first. Every one has something behind it."""
         score: defaultdict[str, float] = defaultdict(float, {a: 1.0 for a in self.asked})
+        for (
+            need,
+            n,
+        ) in self.profile.items():  # never more than a direct wish; what really happened counts most
+            score[need] += min(1.0, n / 2)
         for d, n in self.domain.items():
             if n >= 3 and self.hard[d] and d in NEED_OF:
                 score[NEED_OF[d]] += 2 * _share(self.hard, self.domain, d)
@@ -94,6 +131,7 @@ class Facts:
             f"{NEED_OF[d]}: {n} activities, {self.hard[d]} did not go well"
             for d, n in sorted(self.domain.items()) if d in NEED_OF
         ]  # fmt: skip
+        lines += [f"{k}: {n} answers about the child point to this" for k, n in sorted(self.profile.items())]
         if self.nights:
             lines.append(f"sleep: poor on {self.poor} of {self.nights} days")
         if self.days:
@@ -172,14 +210,19 @@ class MemoryService(AssistantService):
                 select(DailyLog).where(DailyLog.child_id == child.id, DailyLog.log_date >= since)
             )
         )
-        asked = await self.s.scalars(
-            select(ProfileAnswer).where(ProfileAnswer.child_id == child.id, ProfileAnswer.superseded_at.is_(None),
-                                        ProfileAnswer.question_code == "L.top_concerns")
-        )  # fmt: skip
+        answers = [
+            (a.question_code, a.answer.get("v"))
+            for a in await self.s.scalars(
+                select(ProfileAnswer).where(ProfileAnswer.child_id == child.id, ProfileAnswer.superseded_at.is_(None),
+                                            ProfileAnswer.question_code.in_(("L.top_concerns", *HINTS, *AT_LEAST)))
+            )
+        ]  # fmt: skip
+        asked = [x for code, v in answers if code == "L.top_concerns" for x in cast(list[str], v or [])]
         return Facts(
             tries,
             logs,
-            list(dict.fromkeys(x for a in asked for x in cast(list[str], a.answer.get("v") or []))),
+            list(dict.fromkeys(asked)),
+            hints(answers),
         )
 
     async def _willing(self, household_id: uuid.UUID) -> list[Member]:

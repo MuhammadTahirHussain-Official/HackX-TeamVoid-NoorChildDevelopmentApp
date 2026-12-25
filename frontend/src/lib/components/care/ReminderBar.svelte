@@ -1,7 +1,7 @@
 <script lang="ts">
   /** A play time that is waiting, or a kind note about the other parent, on every page while Noor is open. */
   import { onMount } from 'svelte';
-  import { rest } from '$lib/care.svelte';
+  import { noteText, rest } from '$lib/care.svelte';
   import { t } from '$lib/i18n/i18n.svelte';
   import Button from '$components/Button.svelte';
 
@@ -10,9 +10,10 @@
     type: string;
     read: boolean;
     created_at: string;
+    time: string | null;
   }
   /** Minutes a line stays useful: a reminder until the next one is due, the note about the other parent a while. */
-  const FRESH: Record<string, number> = { activity_due: 15, partner_check: 180 };
+  const FRESH: Record<string, number> = { activity_soon: 30, activity_due: 15, partner_check: 180 };
   const fresh = (i: Item) => Date.now() - Date.parse(i.created_at) < (FRESH[i.type] ?? 0) * 60_000;
   let item = $state<Item | null>(null);
   async function look() {
@@ -34,7 +35,7 @@
 
 {#if item}
   <div class="bar" role="status" data-testid="reminder" data-type={item.type}>
-    <p>{t(`notify.${item.type}`)}</p>
+    <p>{noteText(item)}</p>
     {#if item.type === 'activity_due'}
       <Button href="/today" data-testid="reminder-open">{t('notify.open')}</Button>
       <Button variant="ghost" onclick={seen} data-testid="reminder-later">{t('notify.notNow')}</Button>

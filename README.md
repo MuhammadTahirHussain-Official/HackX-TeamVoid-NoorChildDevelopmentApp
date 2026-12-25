@@ -13,8 +13,9 @@ Made by **Team Void** as a non-commercial university project.
 - **One plan for both parents.** Each parent gives their own day, and Noor builds a weekly plan that fits both.
 - **Something changed today?** A parent writes what happened (guests, tired, late). The AI compares the possible
   changes, including the other parent's free time, and suggests one. Nothing changes until the parent says yes.
-- **Monthly review.** After four weeks, an AI model on your own computer looks at what worked and the next plan uses it.
-- **Reminders.** A parent is reminded every 10 minutes. After 30 minutes without an answer, the other parent gets a kind note.
+- **Monthly review.** After four weeks, an AI model on your own computer looks at what worked and at the
+  answers about the child, and the next plan uses it.
+- **Reminders.** A parent is reminded 30 minutes before an activity and every 10 minutes once it is due. After 30 minutes without an answer, the other parent gets a kind note.
 - **Assistant.** Answers questions from approved guides. Urgent words always show a fixed safety card, never AI text.
 - **Week sheet.** The week and the steps of each activity as a coloured PDF.
 - **District dashboard.** Shows group totals only, never a single family.

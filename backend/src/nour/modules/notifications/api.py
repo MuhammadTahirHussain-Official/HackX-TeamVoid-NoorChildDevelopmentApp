@@ -60,6 +60,7 @@ async def inbox(actor: ActorDep, s: SessionDep) -> dict[str, Any]:
             {
                 "id": str(n.id), "type": n.type, "urgent": n.urgent, "link": n.payload.get("link"),
                 "created_at": n.created_at.isoformat(), "read": n.read_at is not None,
+                "time": n.payload.get("params", {}).get("time"),
             }
             for n in rows
         ],

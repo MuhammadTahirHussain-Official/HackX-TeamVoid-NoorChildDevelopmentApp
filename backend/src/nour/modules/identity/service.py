@@ -142,6 +142,9 @@ class IdentityService:
                 422, "Password not accepted", code=exc.code, extra={"message_key": f"auth.error.{exc.code}"}
             ) from exc
         existing = await self._user_by_email(email)
+        if existing is not None and not self.settings.email_verification:
+            # Local demo only: no email would arrive, and signing in shows the same thing anyway.
+            raise ProblemError(409, "This email already has an account", code="email_exists")
         if existing is not None:
             passwords.hash_password(pw)  # same work as a real registration (no timing oracle)
             await self.email.send(

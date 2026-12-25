@@ -244,6 +244,7 @@
 
     {#if n && intake}
       <h2>{t('child.sections')}</h2>
+      <p class="muted">{t('child.sections.why')}</p>
       {#each n.sections as s (s.id)}
         {@const p = intake.sections.find((x) => x.section === s.id)}
         <a class="section" href="/child/intake?section={s.id}" data-testid="section-{s.id}">

@@ -16,6 +16,7 @@
   let ageBand = $state<AgeBand | ''>('');
   let error = $state<string | null>(null);
   let done = $state(false);
+  let taken = $state(false);
   let busy = $state(false);
   const tooShort = $derived(password.length > 0 && [...password].length < 10);
 
@@ -27,6 +28,7 @@
     }
     busy = true;
     error = null;
+    taken = false;
     const {
       data,
       error: err,
@@ -45,7 +47,11 @@
     }
     busy = false;
     if (response.ok) done = true;
-    else error = problemMessage(asProblem(err, response.status));
+    else {
+      const problem = asProblem(err, response.status);
+      taken = problem?.code === 'email_exists';
+      error = problemMessage(problem);
+    }
   }
 </script>
 
@@ -84,6 +90,11 @@
         <p class="muted small">{t('auth.field.ageHint')}</p>
       </div>
       {#if error}<p class="err" role="alert">{error}</p>{/if}
+      {#if taken}
+        <p data-testid="email-taken">
+          <a href="/login">{t('auth.login.title')}</a> · <a href="/forgot">{t('auth.forgot.link')}</a>
+        </p>
+      {/if}
       <Button type="submit" variant="accent" block disabled={busy}>{t('auth.register.submit')}</Button>
     </form>
     <p><a href="/login">{t('auth.login.haveAccount')}</a></p>

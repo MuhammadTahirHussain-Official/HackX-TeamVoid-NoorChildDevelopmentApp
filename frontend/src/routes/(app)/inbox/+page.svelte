@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Everything Noor told this adult; texts come from fixed keys, so nothing private is stored in a notification. */
   import { onMount } from 'svelte';
-  import { rest } from '$lib/care.svelte';
+  import { noteText, rest } from '$lib/care.svelte';
   import { shortDateTime } from '$lib/dates';
   import { i18n, t } from '$lib/i18n/i18n.svelte';
   import Badge from '$components/Badge.svelte';
@@ -13,6 +13,7 @@
     urgent: boolean;
     link: string | null;
     created_at: string;
+    time: string | null;
     read: boolean;
   }
   let items = $state<Item[] | null>(null);
@@ -33,7 +34,7 @@
   {:else}
     {#each items as n (n.id)}
       <a class="note" class:unread={!n.read} href={n.link?.startsWith('/') ? n.link : undefined}>
-        <strong>{t(`notify.${n.type}`)}</strong>
+        <strong>{noteText(n)}</strong>
         {#if !n.read}<Badge tone={n.urgent ? 'warn' : 'info'}>{t('inbox.new')}</Badge>{/if}
         <small class="muted"><bdi>{shortDateTime(n.created_at, i18n.locale)}</bdi></small>
       </a>
