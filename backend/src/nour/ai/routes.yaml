@@ -1,0 +1,25 @@
+# Providers and routes (docs/AI_SETUP.md). A provider without its key is skipped; `mock` is always last.
+timeout_s: 6
+providers:
+  gemini: {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key: gemini_api_key, model: gemini-flash-lite-latest, data_policy: may_train, effort: minimal}
+  groq: {base_url: "https://api.groq.com/openai/v1", key: groq_api_key, model: openai/gpt-oss-120b, data_policy: may_train, effort: low}
+  # Groq counts its free daily limit per model, so the two small checkers do not use up the backup writer.
+  groq_small: {base_url: "https://api.groq.com/openai/v1", key: groq_api_key, model: openai/gpt-oss-20b, data_policy: may_train, effort: low}
+  groq_qwen: {base_url: "https://api.groq.com/openai/v1", key: groq_api_key, model: qwen/qwen3.8-27b, data_policy: may_train}
+  openrouter: {base_url: "https://openrouter.ai/api/v1", key: openrouter_api_key, model: "meta-llama/llama-3.3-70b-instruct:free", data_policy: may_train}
+  mistral: {base_url: "https://api.mistral.ai/v1", key: mistral_api_key, model: mistral-small-latest, data_policy: may_train}
+  github: {base_url: "https://models.github.ai/inference", key: github_models_token, model: openai/gpt-4.1-mini, data_policy: may_train}
+  ollama: {url_from: ollama_base_url, model: "qwen3:4b-instruct-2507-q4_K_M", data_policy: self_hosted, timeout_s: 25}
+  ollama_nour: {url_from: ollama_base_url, model: nour-lora, data_policy: self_hosted, layout: nour, timeout_s: 25} # our fine-tuned model, a backup when CHAT_MODEL=nour
+  ollama_month: {url_from: ollama_base_url, model: "qwen3:4b-instruct-2507-q4_K_M", data_policy: self_hosted, timeout_s: 180} # background work, may be slow
+  groq_whisper: {base_url: "https://api.groq.com/openai/v1", key: groq_api_key, model: whisper-large-v3-turbo, data_policy: may_train}
+  mock: {data_policy: self_hosted}
+routes:
+  chat: [gemini, groq, groq_qwen, groq_small, openrouter, mistral, ollama, mock]
+  judge: [groq_small, groq_qwen, groq, gemini, mistral, ollama, mock]
+  # Agents: hosted models first, the model on this computer only when they fail.
+  day_adjust: [gemini, groq, groq_qwen, openrouter, mistral, ollama, mock]
+  district: [groq, gemini, groq_qwen, openrouter, mistral, ollama, mock]
+  # The monthly look back reads private data: only models on this computer (also enforced in gateway.py).
+  month_insight: [ollama_month]
+  stt: [groq_whisper]

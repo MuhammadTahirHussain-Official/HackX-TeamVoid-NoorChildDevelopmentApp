@@ -1,0 +1,66 @@
+# Check-ins (§5.5, §12.6). Milestones: CDC "Learn the Signs. Act Early." (public domain), English wording shortened;
+# Urdu explanations by the team, sample only until the ActEarly notification and clinical review (LIC-04).
+# No scores are ever calculated for display (FR-CHK-02). `from` = age in months at which the list applies.
+review_status: sample_unapproved
+licence: CDC_LTSAE
+attribution: "Milestones: CDC, Learn the Signs. Act Early. Material used here is available free on the CDC website. Noor is not affiliated with or endorsed by CDC."
+max_age: 60
+milestones:
+  - from: 18
+    items:
+      - {code: m18_point, domain: ENG, en: Points to show you something interesting, ur: آپ کو کوئی دلچسپ چیز دکھانے کے لیے اشارہ کرتا ہے, ur-Latn: Aap ko koi dilchasp cheez dikhane ke liye ishara karta hai}
+      - {code: m18_words, domain: COM, en: "Tries to say three or more words besides mama or dada", ur: "ماما بابا کے علاوہ تین یا زیادہ الفاظ بولنے کی کوشش کرتا ہے", ur-Latn: "Mama baba ke ilawa teen ya zyada alfaz bolne ki koshish karta hai"}
+      - {code: m18_copy, domain: PLY, en: "Copies you doing chores, like sweeping", ur: "گھر کے کام میں آپ کی نقل کرتا ہے، جیسے جھاڑو دینا", ur-Latn: "Ghar ke kaam mein aap ki naqal karta hai, jaise jhaaru dena"}
+      - {code: m18_walk, domain: OUT, en: Walks without holding on, ur: بغیر سہارے چلتا ہے, ur-Latn: Baghair sahare chalta hai}
+  - from: 24
+    items:
+      - {code: m24_two_words, domain: COM, en: "Says at least two words together, like \"more milk\"", ur: "کم از کم دو لفظ ملا کر بولتا ہے، جیسے \"اور دودھ\"", ur-Latn: "Kam az kam do lafz mila kar bolta hai, jaise \"aur doodh\""}
+      - {code: m24_book, domain: RDG, en: "Points to things in a book when you ask", ur: "پوچھنے پر کتاب میں چیزوں کی طرف اشارہ کرتا ہے", ur-Latn: "Poochne par kitab mein cheezon ki taraf ishara karta hai"}
+      - {code: m24_upset, domain: ENG, en: "Notices when others are hurt or upset", ur: "دیکھتا ہے جب کوئی رو رہا ہو یا تکلیف میں ہو", ur-Latn: "Dekhta hai jab koi ro raha ho ya takleef mein ho"}
+      - {code: m24_toys, domain: PLY, en: "Plays with more than one toy at a time, like toy food on a plate", ur: "ایک ساتھ ایک سے زیادہ کھلونوں سے کھیلتا ہے، جیسے پلیٹ میں کھلونا کھانا رکھنا", ur-Latn: "Aik saath aik se zyada khilonon se khelta hai, jaise plate mein khilona khana rakhna"}
+      - {code: m24_kick, domain: OUT, en: Kicks a ball, ur: گیند کو پاؤں سے مارتا ہے, ur-Latn: Gaind ko paon se maarta hai}
+  - from: 30
+    items:
+      - {code: m30_action, domain: COM, en: "Says two or more words with an action word, like \"doggie run\"", ur: "دو یا زیادہ لفظ بولتا ہے جن میں کام کا لفظ ہو، جیسے \"بلی بھاگی\"", ur-Latn: "Do ya zyada lafz bolta hai jin mein kaam ka lafz ho, jaise \"billi bhaagi\""}
+      - {code: m30_pretend, domain: PLY, en: "Pretends with things, like feeding a block to a doll", ur: "چیزوں سے فرضی کھیل کھیلتا ہے، جیسے گڑیا کو بلاک کھلانا", ur-Latn: "Cheezon se farzi khel khelta hai, jaise gudiya ko block khilana"}
+      - {code: m30_two_step, domain: DLS, en: "Follows two steps, like \"Put the toy down and close the door\"", ur: "دو باتیں مان لیتا ہے، جیسے \"کھلونا رکھو اور دروازہ بند کرو\"", ur-Latn: "Do baatein maan leta hai, jaise \"Khilona rakho aur darwaza band karo\""}
+      - {code: m30_near, domain: ENG, en: Plays next to other children and sometimes with them, ur: دوسرے بچوں کے پاس اور کبھی ان کے ساتھ کھیلتا ہے, ur-Latn: Doosre bachon ke paas aur kabhi un ke saath khelta hai}
+      - {code: m30_jump, domain: OUT, en: Jumps off the ground with both feet, ur: دونوں پاؤں سے اچھلتا ہے, ur-Latn: Dono paon se uchhalta hai}
+  - from: 36
+    items:
+      - {code: m36_talk, domain: COM, en: Talks with you back and forth at least twice, ur: آپ سے کم از کم دو بار آگے پیچھے بات کرتا ہے, ur-Latn: Aap se kam az kam do baar aage peeche baat karta hai}
+      - {code: m36_name, domain: COM, en: "Says their first name when asked", ur: "پوچھنے پر اپنا نام بتاتا ہے", ur-Latn: "Poochne par apna naam batata hai"}
+      - {code: m36_join, domain: ENG, en: Notices other children and joins them to play, ur: دوسرے بچوں کو دیکھ کر کھیل میں شامل ہوتا ہے, ur-Latn: Doosre bachon ko dekh kar khel mein shamil hota hai}
+      - {code: m36_circle, domain: PLY, en: Draws a circle when you show how, ur: دکھانے پر دائرہ بناتا ہے, ur-Latn: Dikhane par daira banata hai}
+      - {code: m36_clothes, domain: DLS, en: "Puts on some clothes alone, like loose trousers", ur: "کچھ کپڑے خود پہنتا ہے، جیسے ڈھیلی شلوار", ur-Latn: "Kuch kapre khud pehenta hai, jaise dheeli shalwar"}
+  - from: 48
+    items:
+      - {code: m48_sentence, domain: COM, en: Says sentences with four or more words, ur: چار یا زیادہ لفظوں کے جملے بولتا ہے, ur-Latn: Chaar ya zyada lafzon ke jumle bolta hai}
+      - {code: m48_pretend, domain: PLY, en: "Pretends to be someone else in play, like a teacher", ur: "کھیل میں کوئی اور بنتا ہے، جیسے استاد", ur-Latn: "Khel mein koi aur banta hai, jaise ustaad"}
+      - {code: m48_comfort, domain: ENG, en: "Comforts others who are hurt or sad", ur: "کسی کو چوٹ لگے یا اداس ہو تو تسلی دیتا ہے", ur-Latn: "Kisi ko chot lage ya udaas ho to tasalli deta hai"}
+      - {code: m48_ball, domain: OUT, en: Catches a large ball most of the time, ur: بڑی گیند زیادہ تر پکڑ لیتا ہے, ur-Latn: Bari gaind zyada tar pakar leta hai}
+  - from: 60
+    items:
+      - {code: m60_story, domain: RDG, en: Tells a story with at least two events, ur: کم از کم دو باتوں والی کہانی سناتا ہے, ur-Latn: Kam az kam do baaton wali kahani sunata hai}
+      - {code: m60_rules, domain: ENG, en: Follows rules or takes turns in games, ur: کھیل میں اصول مانتا یا باری لیتا ہے, ur-Latn: Khel mein usool manta ya baari leta hai}
+      - {code: m60_count, domain: COM, en: Counts to 10, ur: دس تک گنتا ہے, ur-Latn: Das tak ginta hai}
+      - {code: m60_button, domain: DLS, en: Does up some buttons, ur: کچھ بٹن بند کر لیتا ہے, ur-Latn: Kuch button band kar leta hai}
+concerns:
+  - {code: uses_gestures, en: "Does your child point, wave, or use other signs to tell you things?", ur: "کیا آپ کا بچہ بات بتانے کے لیے اشارہ کرتا یا ہاتھ ہلاتا ہے؟", ur-Latn: "Kya aap ka bacha baat batane ke liye ishara karta ya haath hilata hai?"}
+  - {code: rare_eye_contact, en: "During play, is it rare for your child to look at your face?", ur: "کیا کھیل کے دوران بچہ آپ کے چہرے کی طرف کم ہی دیکھتا ہے؟", ur-Latn: "Kya khel ke dauran bacha aap ke chehre ki taraf kam hi dekhta hai?"}
+  - {code: repeats_movements, en: "Does your child often repeat the same movement, like flapping or spinning?", ur: "کیا بچہ اکثر ایک ہی حرکت دہراتا ہے، جیسے ہاتھ ہلانا یا گھومنا؟", ur-Latn: "Kya bacha aksar ek hi harkat dohrata hai, jaise haath hilana ya ghoomna?"}
+  - {code: repeats_phrases, en: "Does your child mostly repeat words they heard, without using them to tell you something?", ur: "کیا بچہ زیادہ تر سنے ہوئے الفاظ دہراتا ہے، بات بتانے کے لیے نہیں؟", ur-Latn: "Kya bacha zyada tar sune hue alfaz dohrata hai, baat batane ke liye nahin?"}
+weekly:
+  - {code: week_feeling, options: [good, ok, hard], en: "How was this week?", ur: "یہ ہفتہ کیسا رہا؟", ur-Latn: "Yeh hafta kaisa raha?"}
+  - {code: stress, options: ["1", "2", "3", "4", "5"], en: "How stressed do you feel? Only you can see this.", ur: "آپ کتنا دباؤ محسوس کرتے ہیں؟ یہ صرف آپ دیکھ سکتے ہیں۔", ur-Latn: "Aap kitna dabao mehsoos karte hain? Yeh sirf aap dekh sakte hain."}
+  - {code: sleep_problems, options: ["yes", "no", not_sure], en: "Any sleep problems this week?", ur: "اس ہفتے نیند کا کوئی مسئلہ؟", ur-Latn: "Is hafte neend ka koi masla?"}
+  - {code: lost_skills, options: ["yes", "no", not_sure], en: "Has your child stopped using words or skills they had?", ur: "کیا بچے نے پہلے والے الفاظ یا مہارتیں چھوڑ دی ہیں؟", ur-Latn: "Kya bachay ne pehle wale alfaz ya maharatein chhor di hain?"}
+  - {code: screen_minutes, options: ["0", "30", "60", "90", "120", "180"], en: "About how many minutes of screen a day?", ur: "روزانہ تقریباً کتنے منٹ اسکرین؟", ur-Latn: "Rozana taqreeban kitne minute screen?"}
+confirm_first:
+  regression: {en: "Has {CHILD} stopped using words, sounds, gestures or skills they used before?", ur: "کیا {CHILD} نے پہلے والے الفاظ، آوازیں، اشارے یا مہارتیں چھوڑ دی ہیں؟", ur-Latn: "Kya {CHILD} ne pehle wale alfaz, aawazein, ishare ya maharatein chhor di hain?"}
+  name: {en: "Does {CHILD} rarely look up when you call their name?", ur: "کیا {CHILD} نام پکارنے پر کم ہی دیکھتے ہیں؟", ur-Latn: "Kya {CHILD} naam pukarne par kam hi dekhte hain?"}
+  hearing: {en: "Do you think {CHILD} may not hear well?", ur: "کیا آپ کو لگتا ہے کہ {CHILD} ٹھیک سے نہیں سنتے؟", ur-Latn: "Kya aap ko lagta hai ke {CHILD} theek se nahin sunte?"}
+  gestures: {en: "Is it rare for {CHILD} to point, wave or use words to tell you things?", ur: "کیا {CHILD} کم ہی اشارہ، ہاتھ ہلانا یا الفاظ استعمال کرتے ہیں؟", ur-Latn: "Kya {CHILD} kam hi ishara, haath hilana ya alfaz istemal karte hain?"}
+confirm:
+  - {code: since, options: [under_2_weeks, weeks_2_8, over_2_months], en: "When did you first notice this?", ur: "آپ نے یہ پہلی بار کب دیکھا؟", ur-Latn: "Aap ne yeh pehli baar kab dekha?"}
+  - {code: when, options: [only_ill_tired, most_times, not_sure], en: "Is it only when {CHILD} is ill or very tired?", ur: "کیا یہ صرف {CHILD} کی بیماری یا بہت تھکن میں ہوتا ہے؟", ur-Latn: "Kya yeh sirf {CHILD} ki bimari ya bohat thakan mein hota hai?"}

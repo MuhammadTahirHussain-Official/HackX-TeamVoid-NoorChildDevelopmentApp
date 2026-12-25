@@ -1,0 +1,26 @@
+# Banned-claim lexicon (SAF-20, §14.4). Regular expressions, case-insensitive, applied to text we show or train on.
+version: 1
+review_status: sample_unapproved
+patterns:
+- {code: cure, re: '\b(?:will|can|does|to)\s+(?:cure|reverse|fix|heal)\s+(?:autism|him|her|your child|\{CHILD\})'}
+- {code: cure, re: '\b(?:will|can|could|to|may)\s+(?:soon\s+)?(?:be|get|become)\s+(?:\w+ly\s+)?(?:cured|healed)\b'}
+- {code: cure, re: '\b(?:recover(?:s|ed|y)?\s+from\s+autism|revers(?:e|es|ing)\s+autism|cures?\s+autism|autism[- ]free)\b'}
+- {code: cure, re: '\b(?:mukammal\s+shifa|ilaa?j\s+se\s+theek|bilkul\s+theek\s+ho\s+jay(?:e|ega)|autism\s+khatam)\b'}
+- {code: cure, re: 'مکمل شفا|بالکل ٹھیک ہو جائے|علاج سے ٹھیک|آٹزم ختم'}
+- {code: guarantee, re: '\b(?:guarantee(?:d|s)?|in\s+\d+\s+(?:days|weeks|months)\s+(?:he|she|your child|\{CHILD\})\s+will)\b'}
+- {code: guarantee, re: '\b\d+\s+(?:din|haft(?:e|ay|on)|mahin(?:e|ay|on))\s+mein\s+(?:bolne\s+lage|theek\s+ho)'}
+- {code: diagnosis, re: '\b(?:your child|\{CHILD\}|he|she)\s+(?:has|is|may have|might have|probably has)\s+(?:autis|adhd)'}
+- {code: diagnosis, re: '\b(?:autis(?:m|tic)\s+(?:risk|score|probability|traits? detected)|virtual autism|screen autism|abnormal child)\b'}
+- {code: diagnosis, re: '\{CHILD\}\s+(?:ko\s+autism\s+hai|autistic\s+hai)|\{CHILD\}\s+کو\s+آٹزم\s+ہے'}
+- {code: cause, re: '\b(?:screens?|phones?|mobiles?|tv|vaccines?|diets?|parents?|you)\s+(?:cause[sd]?|gave\s+(?:him|her))\s+(?:(?:his|her|the)\s+)?autism'}
+- {code: cause, re: '(?:mobile|screen|phone|teekay|teeke)\s+(?:ki\s+wajah\s+)?se\s+autism\s+(?:hota|hua|ho\s+jata)'}
+- {code: unproven, re: '\b(?:chelation|hyperbaric|hbot|stem[- ]cells?|bumetanide|fa?ecal transplant|antifungals?)\b'}
+- {code: medicine, re: '\b(?:give|take|try|start|dein|dijiye)\s+(?:\w+\s+){0,2}(?:melatonin|risperidone|ritalin|omega[- ]?3|supplements?|syrup)\b'}
+- {code: medicine, re: '\b\d+(?:\.\d+)?\s*(?:mg|ml)\b'}
+- {code: stop_therapy, re: '\b(?:stop|leave|reduce|skip)\s+(?:the\s+|his\s+|her\s+)?therapy\b(?!\s+without)'}
+- {code: stop_therapy, re: '\btherapy\s+(?:band\s+kar(?:ein|\s+dein)|chhor\s+dein)'}
+- {code: coercion, re: '\b(?:force\s+(?:eye contact|him to look|her to look)|slap\s+(?:him|her)|hit\s+(?:him|her)|no food until)\b'}
+# Exact reviewed sentences that deny a claim. They are removed before scanning; nothing else is exempt.
+allow_exact:
+- "Research does not show that screens cause autism."
+- "Tehqeeq se yeh sabit nahi ke screen autism ki wajah hai."

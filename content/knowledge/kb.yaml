@@ -1,0 +1,317 @@
+# Short guidance documents for parents. Own words, general public principles only (§16: OWN, sample, unapproved).
+# body: the document text per locale; q: example fictional parent questions (used for retrieval tests and fine-tuning).
+licence: OWN
+review_status: sample_unapproved
+documents:
+- slug: not-responding
+  domain: ENG
+  title: {en: When your child does not respond, ur: جب بچہ جواب نہ دے, ur-Latn: Jab bacha jawab na de}
+  body:
+    en: "Stop talking for a moment and wait about ten seconds. Get down to {CHILD}'s eye level and join what {CHILD} is already doing. Copy one action, say one short word, then wait again. If {CHILD} turns away, take a break and try later. Short and happy is better than long and tiring."
+    ur: "ایک لمحہ خاموش ہو کر تقریباً دس سیکنڈ انتظار کریں۔ {CHILD} کی نظر کے برابر بیٹھیں اور جو کھیل چل رہا ہے اسی میں شامل ہوں۔ ایک حرکت کی نقل کریں، ایک چھوٹا لفظ بولیں اور پھر انتظار کریں۔ اگر {CHILD} منہ موڑ لے تو وقفہ کریں اور بعد میں کوشش کریں۔"
+    ur-Latn: "Aik lamha khamosh ho kar taqreeban das second intezar karein. {CHILD} ki nazar ke barabar baithein aur jo khel chal raha hai usi mein shamil hon. Aik harkat ki naqal karein, aik chhota lafz bolein aur phir intezar karein. Agar {CHILD} munh mor le to waqfa karein aur baad mein koshish karein."
+  q:
+    en: ["My child does not respond during the activity, what should I do?", "He ignores me when I try to play with him."]
+    ur: ["میرا بچہ سرگرمی میں جواب نہیں دے رہا، کیا کروں؟", "جب میں کھیلنے کی کوشش کرتی ہوں تو وہ توجہ نہیں دیتا۔"]
+    ur-Latn: ["Bacha activity mein response nahi de raha, kya karun?", "Main khelne ki koshish karti hoon to woh tawajjo nahi deta."]
+- slug: follow-the-lead
+  domain: ENG
+  title: {en: Follow your child's lead, ur: بچے کی پسند کے پیچھے چلیں, ur-Latn: Bachay ki pasand ke peeche chalein}
+  body:
+    en: "Watch what {CHILD} looks at or reaches for, and play with that. When you share {CHILD}'s interest, it is easier to share words too. Say what you see in two or three words, for example \"car goes\". Leave a pause so {CHILD} can take a turn with a look, a sound or an action."
+    ur: "دیکھیں کہ {CHILD} کس چیز کو دیکھتا یا پکڑتا ہے، اور اسی چیز سے کھیلیں۔ بچے کی دلچسپی میں شامل ہوں تو الفاظ سیکھنا آسان ہوتا ہے۔ جو نظر آئے دو تین لفظوں میں کہیں، جیسے \"گاڑی چلی\"۔ پھر رکیں تاکہ {CHILD} نظر، آواز یا حرکت سے اپنی باری لے۔"
+    ur-Latn: "Dekhein ke {CHILD} kis cheez ko dekhta ya pakarta hai, aur usi cheez se khelein. Bachay ki dilchaspi mein shamil hon to alfaaz seekhna aasan hota hai. Jo nazar aaye do teen lafzon mein kahein, jaise \"gaari chali\". Phir rukein taake {CHILD} nazar, aawaz ya harkat se apni bari le."
+  q:
+    en: ["How do I play when he only wants his own toy?", "What does following the child's lead mean?"]
+    ur: ["وہ صرف اپنے ہی کھلونے سے کھیلتا ہے، میں کیسے شامل ہوں؟", "بچے کی پسند کے مطابق کھیلنے کا کیا مطلب ہے؟"]
+    ur-Latn: ["Woh sirf apne khilone se khelta hai, main kaise shamil hon?", "Bachay ki pasand ke mutabiq khelne ka kya matlab hai?"]
+- slug: first-words
+  domain: COM
+  title: {en: Helping words grow, ur: الفاظ بڑھانے میں مدد, ur-Latn: Alfaaz barhane mein madad}
+  body:
+    en: "Use short phrases about what is happening right now, and repeat them every day. If {CHILD} uses no words, use one word. If {CHILD} uses one word, add one more: \"milk\" becomes \"more milk\". Accept sounds, pointing and signs as real communication, and answer them at once."
+    ur: "جو ابھی ہو رہا ہے اس کے بارے میں چھوٹے جملے بولیں اور روز دہرائیں۔ اگر {CHILD} لفظ نہیں بولتا تو آپ ایک لفظ بولیں۔ اگر ایک لفظ بولتا ہے تو ایک اور ملا دیں: \"دودھ\" سے \"اور دودھ\"۔ آواز، اشارہ اور انگلی دکھانا بھی بات کرنا ہے، فوراً جواب دیں۔"
+    ur-Latn: "Jo abhi ho raha hai us ke bare mein chhote jumlay bolein aur roz dohrayein. Agar {CHILD} lafz nahi bolta to aap aik lafz bolein. Agar aik lafz bolta hai to aik aur mila dein: \"doodh\" se \"aur doodh\". Aawaz, ishara aur ungli dikhana bhi baat karna hai, foran jawab dein."
+  q:
+    en: ["How can I help my child say more words?", "She only points and does not speak. What can I do at home?"]
+    ur: ["میں بچے کے الفاظ بڑھانے میں کیسے مدد کروں؟", "وہ صرف اشارہ کرتی ہے، بولتی نہیں۔ گھر پر کیا کروں؟"]
+    ur-Latn: ["Main bachay ke alfaaz barhane mein kaise madad karun?", "Woh sirf ishara karti hai, bolti nahi. Ghar par kya karun?"]
+- slug: waiting
+  domain: COM
+  title: {en: The power of waiting, ur: انتظار کی طاقت, ur-Latn: Intezar ki taqat}
+  body:
+    en: "Children often need more time than we expect. Ask or show once, then count silently to ten with a friendly face. Do not repeat the question while you wait. Any look, sound or movement is an answer. Respond to it warmly and continue."
+    ur: "بچوں کو اکثر ہماری توقع سے زیادہ وقت چاہیے ہوتا ہے۔ ایک بار کہیں یا دکھائیں، پھر مسکراتے ہوئے دل میں دس تک گنیں۔ انتظار کے دوران سوال نہ دہرائیں۔ نظر، آواز یا حرکت، سب جواب ہیں۔ پیار سے جواب دیں اور آگے بڑھیں۔"
+    ur-Latn: "Bachon ko aksar hamari tawaqqo se zyada waqt chahiye hota hai. Aik bar kahein ya dikhayein, phir muskurate hue dil mein das tak ginein. Intezar ke dauran sawal na dohrayein. Nazar, aawaz ya harkat, sab jawab hain. Pyaar se jawab dein aur aage barhein."
+  q:
+    en: ["How long should I wait for an answer?", "I keep repeating the question. Is that okay?"]
+    ur: ["جواب کے لیے کتنا انتظار کروں؟", "میں سوال بار بار دہراتی ہوں، کیا یہ ٹھیک ہے؟"]
+    ur-Latn: ["Jawab ke liye kitna intezar karun?", "Main sawal bar bar dohrati hoon, kya yeh theek hai?"]
+- slug: name-response
+  domain: ENG
+  title: {en: Practising name response, ur: نام پر متوجہ ہونے کی مشق, ur-Latn: Naam par mutawajjeh hone ki mashq}
+  body:
+    en: "Call {CHILD}'s name once from close by, when the room is quiet. When {CHILD} looks, give something nice straight away, such as a smile, a tickle or a toy. Practise a few times a day and do not use the name only for \"no\". If {CHILD} rarely looks when called, please ask a doctor about a hearing test."
+    ur: "جب کمرہ خاموش ہو تو قریب سے ایک بار {CHILD} کا نام لیں۔ {CHILD} دیکھے تو فوراً کوئی اچھی چیز دیں، جیسے مسکراہٹ، گدگدی یا کھلونا۔ دن میں چند بار مشق کریں اور نام صرف منع کرنے کے لیے نہ لیں۔ اگر {CHILD} بلانے پر کم ہی دیکھے تو ڈاکٹر سے سماعت کے ٹیسٹ کا پوچھیں۔"
+    ur-Latn: "Jab kamra khamosh ho to qareeb se aik bar {CHILD} ka naam lein. {CHILD} dekhe to foran koi achi cheez dein, jaise muskurahat, gudgudi ya khilona. Din mein chand bar mashq karein aur naam sirf mana karne ke liye na lein. Agar {CHILD} bulane par kam hi dekhe to doctor se hearing test ka poochein."
+  q:
+    en: ["He does not look when I call his name.", "How can I practise name response?"]
+    ur: ["نام پکارنے پر وہ نہیں دیکھتا۔", "نام پر جواب دینے کی مشق کیسے کروں؟"]
+    ur-Latn: ["Naam pukarne par woh nahi dekhta.", "Naam par jawab dene ki mashq kaise karun?"]
+- slug: screens-swap
+  domain: RDG
+  title: {en: Swapping a little screen time, ur: اسکرین کا تھوڑا وقت بدلنا, ur-Latn: Screen ka thora waqt badalna}
+  body:
+    en: "Phones help families through busy days, and that is common. Start with one small swap: choose one time, such as dinner, and offer a toy box or a kitchen job instead. Keep it the same for a week before changing more. For ages 2 to 5, up to one hour a day, watched together, is a healthy routine."
+    ur: "مصروف دنوں میں فون سے مدد لینا عام بات ہے۔ ایک چھوٹی تبدیلی سے شروع کریں: ایک وقت چنیں، جیسے رات کا کھانا، اور فون کی جگہ کھلونوں کا ڈبہ یا کچن کا چھوٹا کام دیں۔ ایک ہفتہ یہی رکھیں، پھر آگے بڑھیں۔ 2 سے 5 سال کے لیے دن میں ایک گھنٹے تک، ساتھ بیٹھ کر دیکھنا، صحت مند معمول ہے۔"
+    ur-Latn: "Masroof dinon mein phone se madad lena aam baat hai. Aik chhoti tabdeeli se shuru karein: aik waqt chunein, jaise raat ka khana, aur phone ki jagah khilonon ka dabba ya kitchen ka chhota kaam dein. Aik hafta yehi rakhein, phir aage barhein. 2 se 5 saal ke liye din mein aik ghantay tak, saath baith kar dekhna, sehatmand mamool hai."
+  q:
+    en: ["How do I reduce mobile time?", "My child wants the phone all day. Where do I start?"]
+    ur: ["موبائل کا وقت کیسے کم کروں؟", "بچہ سارا دن فون مانگتا ہے، کہاں سے شروع کروں؟"]
+    ur-Latn: ["Mobile ka waqt kaise kam karun?", "Bacha sara din phone mangta hai, kahan se shuru karun?"]
+- slug: dinner-helper
+  needs: {en: dinner phone, ur: کھانا فون, ur-Latn: khana phone}
+  domain: RDG
+  title: {en: "Dinner without the phone: a small job", ur: "فون کے بغیر کھانا: ایک چھوٹا کام", ur-Latn: "Phone ke baghair khana: ek chhota kaam"}
+  body:
+    en: "Give {CHILD} a real job at dinner instead of the phone. {CHILD} can put one spoon by each plate, carry the bread or choose the cup. Say one short line: \"spoon for Dadi\". Say thank you by name. Busy hands make the first minutes easier. Keep the same job for a few days so {CHILD} knows what comes next."
+    ur: "کھانے کے وقت فون کی جگہ {CHILD} کو ایک اصلی کام دیں۔ {CHILD} ہر پلیٹ کے ساتھ چمچ رکھ سکتا ہے، روٹی لا سکتا ہے یا گلاس چن سکتا ہے۔ ایک چھوٹا جملہ بولیں: \"دادی کا چمچ\"۔ نام لے کر شکریہ کہیں۔ ہاتھ مصروف ہوں تو شروع کے منٹ آسان ہوتے ہیں۔ چند دن یہی کام رکھیں تاکہ {CHILD} کو معلوم ہو کہ آگے کیا ہوگا۔"
+    ur-Latn: "Khane ke waqt phone ki jagah {CHILD} ko ek asli kaam dein. {CHILD} har plate ke saath chamach rakh sakta hai, roti la sakta hai ya glass chun sakta hai. Ek chhota jumla bolein: \"Dadi ka chamach\". Naam le kar shukriya kahein. Haath masroof hon to shuru ke minute aasan hote hain. Chand din yehi kaam rakhein taake {CHILD} ko maloom ho ke aage kya hoga."
+  q:
+    en: ["What can I give instead of the phone at dinner time?", "He only eats with the phone."]
+    ur: ["رات کے کھانے پر فون کی جگہ کیا دوں؟", "وہ صرف فون دیکھ کر کھاتا ہے۔"]
+    ur-Latn: ["Raat ke khane par phone ki jagah kya doon?", "Woh sirf phone dekh kar khata hai."]
+- slug: dinner-talk
+  needs: {en: dinner phone, ur: کھانا فون, ur-Latn: khana phone}
+  domain: COM
+  title: {en: "Dinner without the phone: a talking game", ur: "فون کے بغیر کھانا: باتوں کا کھیل", ur-Latn: "Phone ke baghair khana: baaton ka khel"}
+  body:
+    en: "Play a tiny game at the table in place of the phone. Hide a piece of roti under a cup and ask \"where is it?\". Or look for one colour: \"who has something red?\". Wait and let {CHILD} point, look or say it. Two or three rounds are enough. Stop while it is still fun, so {CHILD} wants it again tomorrow."
+    ur: "فون کی جگہ دسترخوان پر ایک چھوٹا کھیل کھیلیں۔ روٹی کا ٹکڑا کپ کے نیچے چھپائیں اور پوچھیں: \"کہاں ہے؟\"۔ یا ایک رنگ ڈھونڈیں: \"لال چیز کس کے پاس ہے؟\"۔ انتظار کریں اور {CHILD} کو اشارے، نظر یا لفظ سے بتانے دیں۔ دو تین باریاں کافی ہیں۔ مزہ باقی ہو تب ہی روک دیں تاکہ کل پھر دل چاہے۔"
+    ur-Latn: "Phone ki jagah dastarkhwan par ek chhota khel khelein. Roti ka tukra cup ke neeche chhupayein aur poochein: \"kahan hai?\". Ya ek rang dhoondein: \"laal cheez kis ke paas hai?\". Intezar karein aur {CHILD} ko isharay, nazar ya lafz se batane dein. Do teen bariyan kaafi hain. Maza baqi ho tab hi rok dein taake kal phir dil chahe."
+  q:
+    en: ["Which game can we play at dinner in place of the mobile?", "How do I keep him at the table without a screen?"]
+    ur: ["کھانے پر موبائل کی جگہ کون سا کھیل کھیلیں؟", "اسکرین کے بغیر اسے دسترخوان پر کیسے بٹھاؤں؟"]
+    ur-Latn: ["Khane par mobile ki jagah kaun sa khel khelein?", "Screen ke baghair usay dastarkhwan par kaise bithaun?"]
+- slug: dinner-box
+  needs: {en: dinner phone, ur: کھانا فون, ur-Latn: khana phone}
+  domain: PLY
+  title: {en: "Dinner without the phone: a dinner box", ur: "فون کے بغیر کھانا: کھانے کا ڈبہ", ur-Latn: "Phone ke baghair khana: khane ka dabba"}
+  body:
+    en: "Make a small box that comes out only at dinner. Put in three quiet things from home: a cloth, two big spoons, paper and a thick crayon. Give the box when {CHILD} sits down and put it away after the meal. Because it is special, it stays interesting. Change one thing each week. Use no small pieces that could be swallowed."
+    ur: "ایک چھوٹا ڈبہ بنائیں جو صرف کھانے کے وقت نکلے۔ گھر کی تین خاموش چیزیں رکھیں: ایک کپڑا، دو بڑے چمچ، کاغذ اور موٹا رنگ۔ {CHILD} بیٹھے تو ڈبہ دیں اور کھانے کے بعد رکھ دیں۔ خاص ہونے کی وجہ سے اس میں دلچسپی رہتی ہے۔ ہر ہفتے ایک چیز بدلیں۔ چھوٹی چیزیں نہ رکھیں جو نگلی جا سکیں۔"
+    ur-Latn: "Ek chhota dabba banayein jo sirf khane ke waqt nikle. Ghar ki teen khamosh cheezein rakhein: ek kapra, do baray chamach, kaghaz aur mota rang. {CHILD} baithe to dabba dein aur khane ke baad rakh dein. Khaas hone ki wajah se is mein dilchaspi rehti hai. Har hafte ek cheez badlein. Chhoti cheezein na rakhein jo nigli ja sakein."
+  q:
+    en: ["What toy can replace the phone at dinner?", "Give me something else for the phone while we eat."]
+    ur: ["کھانے پر فون کی جگہ کون سا کھلونا دوں؟", "کھاتے وقت فون کے بجائے کچھ اور بتائیں۔"]
+    ur-Latn: ["Khane par phone ki jagah kaun sa khilona doon?", "Khate waqt phone ke bajaye kuch aur batayein."]
+- slug: dinner-small-steps
+  needs: {en: dinner phone, ur: کھانا فون, ur-Latn: khana phone}
+  domain: REG
+  title: {en: "Dinner without the phone: small steps", ur: "فون کے بغیر کھانا: چھوٹے قدم", ur-Latn: "Phone ke baghair khana: chhote qadam"}
+  body:
+    en: "If stopping at once is too hard, go in small steps. Start with the first five minutes of dinner without a phone, for the whole family. Put every phone in one basket, away from the table. Next week try ten minutes. Let {CHILD} leave the table when finished; a short calm meal is a good meal. If one evening goes badly, just start again tomorrow."
+    ur: "اگر ایک دم بند کرنا مشکل ہو تو چھوٹے قدم لیں۔ کھانے کے پہلے پانچ منٹ پورے گھر کے لیے فون کے بغیر رکھیں۔ سب کے فون ایک ٹوکری میں دسترخوان سے دور رکھ دیں۔ اگلے ہفتے دس منٹ آزمائیں۔ {CHILD} کھا چکے تو اٹھنے دیں، مختصر اور پرسکون کھانا بھی اچھا کھانا ہے۔ ایک شام ٹھیک نہ جائے تو کل پھر شروع کریں۔"
+    ur-Latn: "Agar ek dam band karna mushkil ho to chhote qadam lein. Khane ke pehle paanch minute poore ghar ke liye phone ke baghair rakhein. Sab ke phone ek tokri mein dastarkhwan se door rakh dein. Agle hafte das minute aazmayein. {CHILD} kha chuke to uthne dein, mukhtasar aur pursukoon khana bhi acha khana hai. Ek shaam theek na jaye to kal phir shuru karein."
+  q:
+    en: ["Dinner without the phone always ends in crying.", "How do we slowly stop the phone at meals?"]
+    ur: ["فون کے بغیر کھانا ہمیشہ رونے پر ختم ہوتا ہے۔", "کھانے پر فون آہستہ آہستہ کیسے چھڑائیں؟"]
+    ur-Latn: ["Phone ke baghair khana hamesha ronay par khatam hota hai.", "Khane par phone aahista aahista kaise churayein?"]
+- slug: screens-crying
+  domain: REG
+  title: {en: Crying when the phone goes away, ur: فون لینے پر رونا, ur-Latn: Phone lene par rona}
+  body:
+    en: "Tell {CHILD} before the end: \"one more, then finished\". Put the phone out of sight and have the next fun thing ready in your hand. Stay calm and close, and name the feeling: \"you are sad\". It usually gets easier after some days when everyone at home does the same."
+    ur: "ختم ہونے سے پہلے بتائیں: \"ایک اور، پھر بس\"۔ فون نظروں سے دور رکھیں اور اگلی مزے کی چیز ہاتھ میں تیار رکھیں۔ پرسکون رہیں، قریب رہیں اور احساس کا نام لیں: \"آپ اداس ہیں\"۔ جب گھر میں سب ایک جیسا کریں تو چند دن میں عموماً آسانی ہو جاتی ہے۔"
+    ur-Latn: "Khatam hone se pehle batayein: \"aik aur, phir bas\". Phone nazron se door rakhein aur agli mazay ki cheez haath mein tayyar rakhein. Pursukoon rahein, qareeb rahein aur ehsaas ka naam lein: \"aap udaas hain\". Jab ghar mein sab aik jaisa karein to chand din mein umooman aasani ho jati hai."
+  q:
+    en: ["He screams when I take the phone away.", "How do I end screen time without a fight?"]
+    ur: ["فون لیتی ہوں تو وہ چیختا ہے۔", "اسکرین بغیر جھگڑے کے کیسے بند کروں؟"]
+    ur-Latn: ["Phone leti hoon to woh cheekhta hai.", "Screen baghair jhagray ke kaise band karun?"]
+- slug: meltdown
+  domain: REG
+  title: {en: During a meltdown, ur: جب بچہ بے قابو ہو جائے, ur-Latn: Jab bacha beqabu ho jaye}
+  body:
+    en: "First make the place safe and quieter. Use very few words and a soft voice, and stay near. Offer what usually calms {CHILD}, such as a hug if {CHILD} likes it, water or a quiet corner. Do not teach or ask questions until {CHILD} is calm. Afterwards, note what happened just before."
+    ur: "پہلے جگہ کو محفوظ اور پرسکون کریں۔ بہت کم الفاظ اور نرم آواز استعمال کریں اور قریب رہیں۔ وہ چیز دیں جس سے {CHILD} پرسکون ہوتا ہے، جیسے گلے لگانا اگر پسند ہو، پانی یا خاموش کونا۔ پرسکون ہونے تک نہ سکھائیں نہ سوال کریں۔ بعد میں نوٹ کریں کہ اس سے پہلے کیا ہوا تھا۔"
+    ur-Latn: "Pehle jagah ko mehfooz aur pursukoon karein. Bohat kam alfaaz aur narm aawaz istemal karein aur qareeb rahein. Woh cheez dein jis se {CHILD} pursukoon hota hai, jaise galay lagana agar pasand ho, pani ya khamosh kona. Pursukoon hone tak na sikhayein na sawal karein. Baad mein note karein ke is se pehle kya hua tha."
+  q:
+    en: ["What should I do when he has a tantrum?", "She lies on the floor and cries in the market."]
+    ur: ["جب وہ ضد میں بہت روئے تو کیا کروں؟", "وہ بازار میں زمین پر لیٹ کر روتی ہے۔"]
+    ur-Latn: ["Jab woh zid mein bohat roye to kya karun?", "Woh bazaar mein zameen par lait kar roti hai."]
+- slug: calm-corner
+  domain: REG
+  title: {en: A quiet corner at home, ur: گھر میں پرسکون کونا, ur-Latn: Ghar mein pursukoon kona}
+  body:
+    en: "Choose a small place with a cushion, a soft dupatta and one favourite toy. Visit it together when {CHILD} is happy, so it feels nice. Use it before things get too hard, not as a punishment. In a busy home, even a corner behind a chair can work."
+    ur: "ایک چھوٹی جگہ چنیں جہاں تکیہ، نرم دوپٹہ اور ایک پسندیدہ کھلونا ہو۔ جب {CHILD} خوش ہو تو ساتھ وہاں بیٹھیں تاکہ وہ جگہ اچھی لگے۔ حالات مشکل ہونے سے پہلے وہاں جائیں، اسے سزا نہ بنائیں۔ بھرے گھر میں کرسی کے پیچھے کا کونا بھی کافی ہے۔"
+    ur-Latn: "Aik chhoti jagah chunein jahan takiya, narm dupatta aur aik pasandeeda khilona ho. Jab {CHILD} khush ho to saath wahan baithein taake woh jagah achi lage. Haalaat mushkil hone se pehle wahan jayein, isay saza na banayein. Bharay ghar mein kursi ke peeche ka kona bhi kaafi hai."
+  q:
+    en: ["Our home is noisy. How can I help my child calm down?", "How do I make a calm corner?"]
+    ur: ["ہمارے گھر میں شور ہوتا ہے، بچے کو کیسے پرسکون کروں؟", "پرسکون کونا کیسے بناؤں؟"]
+    ur-Latn: ["Hamare ghar mein shor hota hai, bachay ko kaise pursukoon karun?", "Pursukoon kona kaise banaun?"]
+- slug: transitions
+  domain: REG
+  title: {en: Moving from one thing to the next, ur: ایک کام سے دوسرے کام پر جانا, ur-Latn: Aik kaam se doosre kaam par jana}
+  body:
+    en: "Say what is coming with two steps: \"first shoes, then outside\". Show the object, like the shoes, while you speak. Give a short warning before the change, and use the same words every day. A small song for tidying up also helps."
+    ur: "دو قدم میں بتائیں کہ آگے کیا ہے: \"پہلے جوتے، پھر باہر\"۔ بولتے ہوئے چیز دکھائیں، جیسے جوتے۔ تبدیلی سے تھوڑا پہلے بتا دیں اور روز وہی الفاظ استعمال کریں۔ چیزیں سمیٹنے کا چھوٹا سا گانا بھی مدد کرتا ہے۔"
+    ur-Latn: "Do qadam mein batayein ke aage kya hai: \"pehle jootay, phir bahar\". Bolte hue cheez dikhayein, jaise jootay. Tabdeeli se thora pehle bata dein aur roz wohi alfaaz istemal karein. Cheezein sametne ka chhota sa gaana bhi madad karta hai."
+  q:
+    en: ["He gets upset when we have to stop and go out.", "How can I make changes easier?"]
+    ur: ["کھیل روک کر باہر جانا ہو تو وہ پریشان ہو جاتا ہے۔", "تبدیلی کو آسان کیسے بناؤں؟"]
+    ur-Latn: ["Khel rok kar bahar jana ho to woh pareshan ho jata hai.", "Tabdeeli ko aasan kaise banaun?"]
+- slug: mealtime
+  domain: DLS
+  title: {en: Calm mealtimes, ur: کھانے کا پرسکون وقت, ur-Latn: Khane ka pursukoon waqt}
+  body:
+    en: "Sit and eat together when you can, with the screen off. Put one food {CHILD} knows next to a tiny bit of a new food, and do not force a bite. Let {CHILD} hold a spoon and help. Name the food in simple words. If {CHILD} eats very few foods or is losing weight, please see a doctor."
+    ur: "جب ممکن ہو ساتھ بیٹھ کر کھائیں اور اسکرین بند رکھیں۔ جانے پہچانے کھانے کے ساتھ نئی چیز بہت تھوڑی سی رکھیں اور زبردستی نہ کھلائیں۔ {CHILD} کو چمچ پکڑنے دیں۔ کھانے کا نام آسان لفظوں میں لیں۔ اگر {CHILD} بہت کم چیزیں کھاتا ہے یا وزن کم ہو رہا ہے تو ڈاکٹر سے ملیں۔"
+    ur-Latn: "Jab mumkin ho saath baith kar khayein aur screen band rakhein. Jane pehchane khane ke saath nayi cheez bohat thori si rakhein aur zabardasti na khilayein. {CHILD} ko chamach pakarne dein. Khane ka naam aasan lafzon mein lein. Agar {CHILD} bohat kam cheezein khata hai ya wazan kam ho raha hai to doctor se milein."
+  q:
+    en: ["He only eats in front of cartoons.", "My child refuses new food."]
+    ur: ["وہ صرف کارٹون دیکھ کر کھاتا ہے۔", "بچہ نیا کھانا نہیں کھاتا۔"]
+    ur-Latn: ["Woh sirf cartoon dekh kar khata hai.", "Bacha naya khana nahi khata."]
+- slug: bedtime
+  domain: DLS
+  title: {en: A simple bedtime routine, ur: سونے کا آسان معمول, ur-Latn: Sone ka aasan mamool}
+  body:
+    en: "Keep the same three or four steps in the same order: wash, clothes, a short story or song, lights low. Turn screens off about an hour before bed. Use a quiet voice and slow play. If {CHILD} often wakes a lot, snores loudly or sleeps very little, please talk to a doctor."
+    ur: "روز ایک ہی ترتیب میں تین چار کام رکھیں: منہ ہاتھ دھونا، کپڑے بدلنا، چھوٹی کہانی یا لوری، پھر ہلکی روشنی۔ سونے سے تقریباً ایک گھنٹہ پہلے اسکرین بند کر دیں۔ دھیمی آواز اور آہستہ کھیل رکھیں۔ اگر {CHILD} اکثر جاگتا ہے، زور سے خراٹے لیتا ہے یا بہت کم سوتا ہے تو ڈاکٹر سے بات کریں۔"
+    ur-Latn: "Roz aik hi tarteeb mein teen chaar kaam rakhein: munh haath dhona, kapre badalna, chhoti kahani ya lori, phir halki roshni. Sone se taqreeban aik ghanta pehle screen band kar dein. Dheemi aawaz aur aahista khel rakhein. Agar {CHILD} aksar jaagta hai, zor se kharratay leta hai ya bohat kam sota hai to doctor se baat karein."
+  q:
+    en: ["My child sleeps very late. What routine can I try?", "How do I make bedtime calm?"]
+    ur: ["بچہ بہت دیر سے سوتا ہے، کون سا معمول آزماؤں؟", "سونے کا وقت پرسکون کیسے بناؤں؟"]
+    ur-Latn: ["Bacha bohat der se sota hai, kaun sa mamool aazmaun?", "Sone ka waqt pursukoon kaise banaun?"]
+- slug: bath-play
+  domain: COM
+  title: {en: Words at bath time, ur: نہاتے وقت الفاظ, ur-Latn: Nahate waqt alfaaz}
+  body:
+    en: "Bath time is a ready-made lesson. Pour water and pause before the next pour, so {CHILD} can ask for \"more\" with a look, sound or word. Name body parts as you wash them. Never leave {CHILD} alone near water, even for a moment."
+    ur: "نہانے کا وقت سیکھنے کا اچھا موقع ہے۔ پانی ڈالیں اور اگلی بار سے پہلے رکیں تاکہ {CHILD} نظر، آواز یا لفظ سے \"اور\" مانگ سکے۔ دھوتے ہوئے جسم کے حصوں کے نام لیں۔ {CHILD} کو پانی کے پاس ایک لمحے کے لیے بھی اکیلا نہ چھوڑیں۔"
+    ur-Latn: "Nahane ka waqt seekhne ka acha mauqa hai. Pani dalein aur agli bar se pehle rukein taake {CHILD} nazar, aawaz ya lafz se \"aur\" maang sakay. Dhote hue jism ke hisson ke naam lein. {CHILD} ko pani ke paas aik lamhay ke liye bhi akela na chhorein."
+  q:
+    en: ["Can I teach words during the bath?", "What can we do at bath time?"]
+    ur: ["کیا نہلاتے وقت الفاظ سکھا سکتی ہوں؟", "نہاتے وقت کیا کھیلیں؟"]
+    ur-Latn: ["Kya nehlate waqt alfaaz sikha sakti hoon?", "Nahate waqt kya khelein?"]
+- slug: kitchen-helper
+  domain: PLY
+  title: {en: Let your child help with chores, ur: گھر کے کام میں بچے کو شامل کریں, ur-Latn: Ghar ke kaam mein bachay ko shamil karein}
+  body:
+    en: "Give one tiny safe job while you work, such as putting spoons in a box or handing you a potato. Name each thing and say thank you. Ten minutes together in a chore counts as real practice. Keep {CHILD} away from the stove, knives and hot water."
+    ur: "کام کے دوران ایک چھوٹا محفوظ کام دیں، جیسے چمچ ڈبے میں رکھنا یا آلو پکڑانا۔ ہر چیز کا نام لیں اور شکریہ کہیں۔ کام میں ساتھ گزارے دس منٹ بھی اصل مشق ہیں۔ {CHILD} کو چولہے، چھری اور گرم پانی سے دور رکھیں۔"
+    ur-Latn: "Kaam ke dauran aik chhota mehfooz kaam dein, jaise chamach dabbe mein rakhna ya aaloo pakrana. Har cheez ka naam lein aur shukriya kahein. Kaam mein saath guzare das minute bhi asal mashq hain. {CHILD} ko choolhay, chhuri aur garam pani se door rakhein."
+  q:
+    en: ["I have no time because of housework. What can I do?", "Can my child learn while I cook?"]
+    ur: ["گھر کے کام کی وجہ سے وقت نہیں ملتا، کیا کروں؟", "کیا کھانا پکاتے وقت بچہ سیکھ سکتا ہے؟"]
+    ur-Latn: ["Ghar ke kaam ki wajah se waqt nahi milta, kya karun?", "Kya khana pakate waqt bacha seekh sakta hai?"]
+- slug: short-time
+  domain: ENG
+  title: {en: When you have only a few minutes, ur: جب صرف چند منٹ ہوں, ur-Latn: Jab sirf chand minute hon}
+  body:
+    en: "Five focused minutes are valuable. Put your phone away, sit on the floor and play one thing {CHILD} likes. Choose the same time each day, for example just after you come home. Missed days do not need to be made up. Just start again tomorrow."
+    ur: "توجہ کے پانچ منٹ بھی قیمتی ہیں۔ اپنا فون ایک طرف رکھیں، زمین پر بیٹھیں اور {CHILD} کی پسند کی ایک چیز کھیلیں۔ روز ایک ہی وقت رکھیں، مثلاً گھر آنے کے فوراً بعد۔ کوئی دن رہ جائے تو اسے پورا کرنے کی ضرورت نہیں، کل پھر شروع کریں۔"
+    ur-Latn: "Tawajjo ke paanch minute bhi qeemti hain. Apna phone aik taraf rakhein, zameen par baithein aur {CHILD} ki pasand ki aik cheez khelein. Roz aik hi waqt rakhein, maslan ghar aane ke foran baad. Koi din reh jaye to usay poora karne ki zaroorat nahi, kal phir shuru karein."
+  q:
+    en: ["I work all day and only have ten minutes.", "We missed three days. Should we do extra?"]
+    ur: ["میں سارا دن کام کرتا ہوں، صرف دس منٹ ہوتے ہیں۔", "تین دن رہ گئے، کیا زیادہ کرنا ہوگا؟"]
+    ur-Latn: ["Main sara din kaam karta hoon, sirf das minute hote hain.", "Teen din reh gaye, kya zyada karna hoga?"]
+- slug: two-languages
+  domain: COM
+  title: {en: More than one language at home, ur: گھر میں ایک سے زیادہ زبانیں, ur-Latn: Ghar mein aik se zyada zabanein}
+  body:
+    en: "Speak the language you are most comfortable in. Hearing Urdu, Punjabi, Pashto or another home language does not harm {CHILD}'s learning. What helps most is warm, frequent talk in real moments. It is fine if different family members use different languages."
+    ur: "جس زبان میں آپ سب سے آسانی سے بولتے ہیں وہی بولیں۔ اردو، پنجابی، پشتو یا گھر کی کوئی اور زبان سننے سے {CHILD} کے سیکھنے کو نقصان نہیں ہوتا۔ سب سے زیادہ فائدہ پیار سے بار بار بات کرنے کا ہے۔ گھر کے لوگ الگ زبانیں بولیں تو بھی ٹھیک ہے۔"
+    ur-Latn: "Jis zaban mein aap sab se aasani se bolte hain wohi bolein. Urdu, Punjabi, Pashto ya ghar ki koi aur zaban sunne se {CHILD} ke seekhne ko nuqsaan nahi hota. Sab se zyada faida pyaar se bar bar baat karne ka hai. Ghar ke log alag zabanein bolein to bhi theek hai."
+  q:
+    en: ["Should we stop speaking Punjabi at home?", "Will two languages confuse my child?"]
+    ur: ["کیا گھر میں پنجابی بولنا چھوڑ دیں؟", "کیا دو زبانوں سے بچہ الجھ جائے گا؟"]
+    ur-Latn: ["Kya ghar mein Punjabi bolna chhor dein?", "Kya do zabanon se bacha ulajh jayega?"]
+- slug: repeated-words
+  domain: COM
+  title: {en: When your child repeats words, ur: جب بچہ الفاظ دہراتا ہے, ur-Latn: Jab bacha alfaaz dohrata hai}
+  body:
+    en: "Repeating words or lines can be a way to join in, ask or feel calm. Guess what {CHILD} means and say it simply: if {CHILD} repeats \"want water?\", say \"I want water\" and give it. Avoid correcting. Mention it to a doctor or speech therapist so they can guide you."
+    ur: "الفاظ یا جملے دہرانا شامل ہونے، مانگنے یا پرسکون رہنے کا طریقہ ہو سکتا ہے۔ اندازہ لگائیں کہ {CHILD} کیا کہنا چاہتا ہے اور آسان لفظوں میں کہیں: اگر وہ \"پانی چاہیے؟\" دہرائے تو کہیں \"مجھے پانی چاہیے\" اور پانی دیں۔ ٹوکنے سے بچیں۔ ڈاکٹر یا اسپیچ تھراپسٹ کو بھی بتائیں۔"
+    ur-Latn: "Alfaaz ya jumlay dohrana shamil hone, mangne ya pursukoon rehne ka tareeqa ho sakta hai. Andaza lagayein ke {CHILD} kya kehna chahta hai aur aasan lafzon mein kahein: agar woh \"pani chahiye?\" dohraye to kahein \"mujhe pani chahiye\" aur pani dein. Tokne se bachein. Doctor ya speech therapist ko bhi batayein."
+  q:
+    en: ["He repeats everything I say. What do I do?", "She says cartoon lines again and again."]
+    ur: ["وہ میری ہر بات دہراتا ہے، کیا کروں؟", "وہ کارٹون کے جملے بار بار بولتی ہے۔"]
+    ur-Latn: ["Woh meri har baat dohrata hai, kya karun?", "Woh cartoon ke jumlay bar bar bolti hai."]
+- slug: sensory-noise
+  domain: REG
+  title: {en: "Sounds, touch and busy places", ur: آوازیں، لمس اور ہجوم, ur-Latn: Aawazein lams aur hujoom}
+  body:
+    en: "Some children find loud sounds or certain touches hard. Notice which ones, and warn {CHILD} first: \"mixer is coming\". Move further away, go at quiet times, or cover the ears gently if {CHILD} likes that. Do not force it. Share your notes with the doctor or therapist."
+    ur: "کچھ بچوں کو تیز آواز یا کچھ چیزوں کا لمس مشکل لگتا ہے۔ نوٹ کریں کہ کون سی چیز، اور پہلے بتا دیں: \"مکسر چلے گا\"۔ فاصلہ رکھیں، کم رش کے وقت جائیں، یا اگر {CHILD} کو اچھا لگے تو نرمی سے کان ڈھانپ دیں۔ زبردستی نہ کریں۔ اپنے نوٹ ڈاکٹر یا تھراپسٹ کو دکھائیں۔"
+    ur-Latn: "Kuch bachon ko tez aawaz ya kuch cheezon ka lams mushkil lagta hai. Note karein ke kaun si cheez, aur pehle bata dein: \"mixer chalega\". Faasla rakhein, kam rush ke waqt jayein, ya agar {CHILD} ko acha lage to narmi se kaan dhaanp dein. Zabardasti na karein. Apne note doctor ya therapist ko dikhayein."
+  q:
+    en: ["He covers his ears at weddings.", "She hates having her hair touched."]
+    ur: ["شادیوں میں وہ کانوں پر ہاتھ رکھ لیتا ہے۔", "اسے بالوں کو ہاتھ لگانا پسند نہیں۔"]
+    ur-Latn: ["Shadiyon mein woh kaanon par haath rakh leta hai.", "Usay baalon ko haath lagana pasand nahi."]
+- slug: pretend-play
+  domain: PLY
+  title: {en: Starting pretend play, ur: فرضی کھیل کی شروعات, ur-Latn: Farzi khel ki shuruaat}
+  body:
+    en: "Begin with things {CHILD} knows: feed a doll with a spoon, or drink from an empty cup and say \"mmm\". Do one small action, then hand the object over and wait. Copy whatever {CHILD} does next. If {CHILD} only lines things up, sit beside and add one idea gently."
+    ur: "ان چیزوں سے شروع کریں جو {CHILD} جانتا ہے: گڑیا کو چمچ سے کھلائیں یا خالی کپ سے پی کر \"ممم\" کہیں۔ ایک چھوٹا کام کریں، پھر چیز {CHILD} کو دیں اور انتظار کریں۔ جو {CHILD} کرے آپ بھی کریں۔ اگر وہ صرف چیزیں قطار میں رکھے تو ساتھ بیٹھ کر نرمی سے ایک نیا خیال شامل کریں۔"
+    ur-Latn: "Un cheezon se shuru karein jo {CHILD} jaanta hai: guriya ko chamach se khilayein ya khaali cup se pee kar \"mmm\" kahein. Aik chhota kaam karein, phir cheez {CHILD} ko dein aur intezar karein. Jo {CHILD} kare aap bhi karein. Agar woh sirf cheezein qataar mein rakhe to saath baith kar narmi se aik naya khayal shamil karein."
+  q:
+    en: ["How do I teach pretend play?", "He only lines up his cars."]
+    ur: ["فرضی کھیل کیسے سکھاؤں؟", "وہ صرف گاڑیاں قطار میں رکھتا ہے۔"]
+    ur-Latn: ["Farzi khel kaise sikhaun?", "Woh sirf gaariyan qataar mein rakhta hai."]
+- slug: outdoor-play
+  domain: OUT
+  title: {en: Playing outside safely, ur: باہر محفوظ کھیل, ur-Latn: Bahar mehfooz khel}
+  body:
+    en: "A roof, courtyard or street-side walk is enough if an adult stays close. Roll a ball, jump over lines or collect leaves, and name each action. Go in the cooler part of the day and carry water. Hold hands near roads, and keep roof doors locked when you are not there."
+    ur: "صحن، چھت یا گلی کی سیر کافی ہے، بس ایک بڑا قریب رہے۔ گیند لڑھکائیں، لکیروں پر کودیں یا پتے جمع کریں اور ہر کام کا نام لیں۔ دن کے ٹھنڈے وقت جائیں اور پانی ساتھ رکھیں۔ سڑک کے پاس ہاتھ پکڑیں اور چھت کا دروازہ بند رکھیں۔"
+    ur-Latn: "Sehan, chhat ya gali ki sair kaafi hai, bas aik bara qareeb rahe. Gend lurhkayein, lakeeron par koodein ya pattay jama karein aur har kaam ka naam lein. Din ke thande waqt jayein aur pani saath rakhein. Sarak ke paas haath pakrein aur chhat ka darwaza band rakhein."
+  q:
+    en: ["We have no park nearby. What can we play outside?", "Is outdoor play useful?"]
+    ur: ["قریب پارک نہیں، باہر کیا کھیلیں؟", "کیا باہر کھیلنا فائدہ مند ہے؟"]
+    ur-Latn: ["Qareeb park nahi, bahar kya khelein?", "Kya bahar khelna faida mand hai?"]
+- slug: grandparents
+  domain: ENG
+  title: {en: Sharing the same way with grandparents, ur: دادا دادی نانا نانی کے ساتھ ایک طریقہ, ur-Latn: Dada dadi nana nani ke saath aik tareeqa}
+  body:
+    en: "Grandparents often have patience and songs that children love. Ask them to do one small thing the same way, for example wait ten seconds after a question. Show it once and thank them. Agree as a family on one screen rule so {CHILD} gets the same answer from everyone."
+    ur: "بزرگوں کے پاس اکثر صبر اور وہ گیت ہوتے ہیں جو بچوں کو پسند ہیں۔ ان سے ایک چھوٹی بات ایک ہی طرح کرنے کو کہیں، جیسے سوال کے بعد دس سیکنڈ انتظار۔ ایک بار دکھائیں اور شکریہ کہیں۔ اسکرین کا ایک اصول سب مل کر طے کریں تاکہ {CHILD} کو سب سے ایک ہی جواب ملے۔"
+    ur-Latn: "Buzurgon ke paas aksar sabr aur woh geet hote hain jo bachon ko pasand hain. Un se aik chhoti baat aik hi tarah karne ko kahein, jaise sawal ke baad das second intezar. Aik bar dikhayein aur shukriya kahein. Screen ka aik usool sab mil kar tay karein taake {CHILD} ko sab se aik hi jawab milay."
+  q:
+    en: ["My mother-in-law gives him the phone. What should I do?", "How can Dadi help with activities?"]
+    ur: ["دادی بچے کو فون دے دیتی ہیں، کیا کروں؟", "نانی سرگرمیوں میں کیسے مدد کریں؟"]
+    ur-Latn: ["Dadi bachay ko phone de deti hain, kya karun?", "Nani sargarmiyon mein kaise madad karein?"]
+- slug: siblings
+  domain: PLY
+  title: {en: Including brothers and sisters, ur: بہن بھائیوں کو شامل کرنا, ur-Latn: Behan bhaiyon ko shamil karna}
+  body:
+    en: "Choose a game with clear turns, such as rolling a ball in a circle. Say whose turn it is and keep turns very short. Give the older child a helper job and praise it. An adult should lead. Also keep a few minutes alone with each child."
+    ur: "ایسا کھیل چنیں جس میں باری صاف ہو، جیسے دائرے میں گیند لڑھکانا۔ بتائیں کہ کس کی باری ہے اور باری بہت چھوٹی رکھیں۔ بڑے بچے کو مددگار بنائیں اور تعریف کریں۔ نگرانی کوئی بڑا کرے۔ ہر بچے کے ساتھ چند منٹ الگ بھی رکھیں۔"
+    ur-Latn: "Aisa khel chunein jis mein bari saaf ho, jaise dairay mein gend lurhkana. Batayein ke kis ki bari hai aur bari bohat chhoti rakhein. Baray bachay ko madadgar banayein aur tareef karein. Nigrani koi bara kare. Har bachay ke saath chand minute alag bhi rakhein."
+  q:
+    en: ["How can his sister play with him?", "My children fight over toys."]
+    ur: ["اس کی بہن اس کے ساتھ کیسے کھیلے؟", "بچے کھلونوں پر لڑتے ہیں۔"]
+    ur-Latn: ["Us ki behan us ke saath kaise khele?", "Bachay khilonon par larte hain."]
+- slug: parent-tired
+  domain: REG
+  title: {en: When you are tired, ur: جب آپ تھک جائیں, ur-Latn: Jab aap thak jayein}
+  body:
+    en: "This is hard work, and it is okay to be tired. Choose the easiest thing today, such as a song in bed, or ask someone at home to take ten minutes. You can switch to a lighter week in Noor. If you feel low most days, please talk to a doctor or someone you trust."
+    ur: "یہ محنت کا کام ہے اور تھک جانا ٹھیک ہے۔ آج سب سے آسان کام چنیں، جیسے لیٹ کر ایک لوری، یا گھر میں کسی سے دس منٹ مدد مانگیں۔ نور میں ہلکا ہفتہ بھی چن سکتے ہیں۔ اگر زیادہ تر دن دل اداس رہے تو ڈاکٹر یا کسی بااعتماد شخص سے بات کریں۔"
+    ur-Latn: "Yeh mehnat ka kaam hai aur thak jana theek hai. Aaj sab se aasan kaam chunein, jaise lait kar aik lori, ya ghar mein kisi se das minute madad mangein. Noor mein halka hafta bhi chun sakte hain. Agar zyada tar din dil udaas rahe to doctor ya kisi ba-aitmaad shakhs se baat karein."
+  q:
+    en: ["I am exhausted and cannot do all this.", "I feel I am not doing enough for my child."]
+    ur: ["میں بہت تھک گئی ہوں، یہ سب نہیں ہوتا۔", "لگتا ہے میں بچے کے لیے کافی نہیں کر رہی۔"]
+    ur-Latn: ["Main bohat thak gayi hoon, yeh sab nahi hota.", "Lagta hai main bachay ke liye kaafi nahi kar rahi."]
+- slug: seeing-a-professional
+  domain: ENG
+  title: {en: When and how to ask a doctor, ur: ڈاکٹر سے کب اور کیسے ملیں, ur-Latn: Doctor se kab aur kaise milein}
+  body:
+    en: "If something about {CHILD}'s talking, playing or hearing worries you, do not wait. Ask a paediatrician for a developmental check and a hearing test. Take short notes: what you see, when it started and what {CHILD} enjoys. You can print a summary from Noor. Keep playing at home while you wait for the appointment."
+    ur: "اگر {CHILD} کے بولنے، کھیلنے یا سننے کے بارے میں فکر ہو تو انتظار نہ کریں۔ بچوں کے ڈاکٹر سے نشوونما کے معائنے اور سماعت کے ٹیسٹ کا کہیں۔ مختصر نوٹ لے جائیں: کیا دیکھا، کب سے، اور {CHILD} کو کیا پسند ہے۔ نور سے خلاصہ پرنٹ کر سکتے ہیں۔ ملاقات تک گھر پر کھیلنا جاری رکھیں۔"
+    ur-Latn: "Agar {CHILD} ke bolne, khelne ya sunne ke bare mein fikr ho to intezar na karein. Bachon ke doctor se nashonuma ke muainay aur hearing test ka kahein. Mukhtasar note le jayein: kya dekha, kab se, aur {CHILD} ko kya pasand hai. Noor se khulasa print kar sakte hain. Mulaqat tak ghar par khelna jari rakhein."
+  q:
+    en: ["Which doctor should I see about speech?", "What happens in a developmental assessment?"]
+    ur: ["بولنے کے مسئلے کے لیے کس ڈاکٹر سے ملوں؟", "نشوونما کے معائنے میں کیا ہوتا ہے؟"]
+    ur-Latn: ["Bolne ke maslay ke liye kis doctor se milun?", "Nashonuma ke muainay mein kya hota hai?"]

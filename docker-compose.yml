@@ -1,0 +1,76 @@
+name: nour
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: nour
+      POSTGRES_PASSWORD: nour
+      POSTGRES_DB: nour
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nour -d nour"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  db-test:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: nour
+      POSTGRES_PASSWORD: nour
+      POSTGRES_DB: nour_test
+    ports: ["5433:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nour -d nour_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+  api:
+    build: { context: ./backend, dockerfile: Dockerfile.dev }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://nour:nour@db:5432/nour
+      CONTENT_DIR: /content
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-mailpit}
+      MAILPIT_HOST: mailpit
+      EMAIL_VERIFICATION: ${EMAIL_VERIFICATION:-false} # off until the demo is final; the browser tests need true
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      CHAT_MODEL: ${CHAT_MODEL:-auto}
+      # Local dev only: E2E runs register several fictional accounts from one IP (default stays 5/hour).
+      REGISTER_LIMIT_PER_HOUR: "200"
+    volumes: ["./backend:/app", "./content:/content", "/app/.venv"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    command: ["sh", "-c", "uv run alembic upgrade head && uv run uvicorn --factory nour.main:app_factory --host 0.0.0.0 --port 8000 --reload"]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  worker:
+    build: { context: ./backend, dockerfile: Dockerfile.dev }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://nour:nour@db:5432/nour
+      CONTENT_DIR: /content
+    volumes: ["./backend:/app", "./content:/content", "/app/.venv"]
+    depends_on: { api: { condition: service_healthy } }
+    command: ["uv", "run", "procrastinate", "--app=nour.worker.job_app", "worker", "--concurrency=4"] # the slow monthly analysis must not hold up plans
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./frontend:/app", "/app/node_modules"]
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_PROXY: http://api:8000
+      VITE_POLL: "1" # bind mounts on Windows/macOS do not deliver file events
+    command: ["sh", "-c", "npm ci && npm run dev -- --host 0.0.0.0"]
+    depends_on: [api]
+volumes:
+  dbdata: {}

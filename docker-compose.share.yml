@@ -1,0 +1,24 @@
+# A temporary public link to the local demo. The normal stack (docker compose up -d) must be running.
+# Start: docker compose -f docker-compose.share.yml up -d     Link: docker compose -f docker-compose.share.yml logs tunnel
+# Stop:  docker compose -f docker-compose.share.yml down      The link changes with every start. Fictional data only.
+name: nour-share
+services:
+  share-web:
+    image: nour-web:share
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    read_only: true
+    tmpfs: [/tmp, "/data:uid=10001", "/config:uid=10001"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment: { SITE_ADDRESS: ":8080" }
+    volumes: ["./infra/caddy/Caddyfile.share:/etc/caddy/Caddyfile:ro"]
+    networks: [nour_default]
+  tunnel:
+    image: cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    command: ["tunnel", "--no-autoupdate", "--url", "http://share-web:8080"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [nour_default]
+    depends_on: { share-web: { condition: service_healthy } }
+networks:
+  nour_default: { external: true }

@@ -1,0 +1,16 @@
+# Monthly district reports. Sample values: privacy limits and suggested steps await review by the Clinical Advisor
+# and whoever signs a data agreement. Lowering `min_group` weakens privacy: never do it to fill a report.
+review_status: sample_unapproved
+min_group: 20 # any group of fewer families than this is hidden
+round_to: 5
+cities: {KHI: Karachi, LHE: Lahore, ISB: Islamabad, RWP: Rawalpindi, FSD: Faisalabad, MUX: Multan, PEW: Peshawar, QTA: Quetta, HYD: Hyderabad, SKT: Sialkot, GUJ: Gujranwala, SGD: Sargodha, BHV: Bahawalpur, SKZ: Sukkur, LRK: Larkana, MRD: Mardan, ATK: Attock, ABT: Abbottabad, MZJ: Muzaffarabad, SWT: Swat, DIK: Dera Ismail Khan, JHG: Jhang, SHK: Sheikhupura, RYK: Rahim Yar Khan, OKR: Okara, KSR: Kasur, NWS: Nawabshah, DGK: Dera Ghazi Khan, GLT: Gilgit, MPK: Mirpur Khas}
+# The model may only choose from these, and only when the need is common enough (percent of children).
+steps:
+  - {code: speech_support, from: needs.talking, min_pct: 25, text: "Plan more speech and language support"}
+  - {code: play_groups, from: needs.playing_with_others, min_pct: 25, text: "Set up parent and child play groups"}
+  - {code: parent_sessions, from: needs.behaviour, min_pct: 25, text: "Offer group sessions for parents on everyday routines and big feelings"}
+  - {code: screen_routines, from: needs.screen_time, min_pct: 25, text: "Share practical ideas for screen-free family routines"}
+  - {code: assessment_access, from: checks.not_assessed, min_pct: 20, text: "Shorten the way to a developmental check for families who have worries"}
+  - {code: hearing_checks, from: checks.hearing_not_tested, min_pct: 25, text: "Offer hearing checks close to home"}
+  - {code: health_visits, from: needs.sleep, min_pct: 30, text: "Include sleep advice in routine health visits"}
+banned: ["autis\\w*", "diagnos\\w*", "disorder\\w*", "disab\\w*", "lazy", "careless", "neglect\\w*", "blame\\w*", "fault", "worst", "bad parents?", "best parents?", "endors\\w*", "approved by", "partner\\w*", "world health"]

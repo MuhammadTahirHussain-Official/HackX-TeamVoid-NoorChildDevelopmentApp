@@ -1,0 +1,17 @@
+**
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/README.md
+!backend/alembic.ini
+!backend/alembic
+!backend/src
+!content
+!frontend
+!infra/caddy
+**/__pycache__
+**/node_modules
+frontend/build
+frontend/.svelte-kit
+frontend/coverage
+frontend/test-results
+**/.env*

@@ -1,0 +1,30 @@
+# Planning rules (§10.2–10.3). Sample values: proposed defaults awaiting clinical approval.
+ruleset_version: s1
+review_status: sample_unapproved
+session_length_min: {"18-23": 5, "24-35": 10, "36-47": 15, "48-71": 20}
+sessions_per_day: {target: 2, max: 4}
+routine_moments_per_day_min: 4
+rest_gap_min: 60
+bedtime_buffer_min: 45
+prefer_before_bed_min: 120 # a preference only: with an equally good earlier time, sessions stay out of the late evening
+domain_cap: {max_pct: 50, from_sessions: 4}
+eng_com_min_pct: 40
+lead_daily_cap: {sessions: 2, minutes: 45, fulltime_workday_sessions: 1}
+fairness_band_pct: [25, 75]
+joint_sessions_per_week_min: 3
+caregiver_share_max_pct: {two_parent: 40, joint_family: 40, single_parent: 50}
+new_activities_per_week_max: 2
+starter_pack_size: 8
+unscheduled_free_time_min_pct: 30
+weekly_floor_sessions: 5
+daylight: ["07:00", "18:00"]
+domain_min_per_week: {ENG: 2, COM: 2, PLY: 1, DLS: 1, REG: 1, RDG: 1, OUT: 1}
+phases:
+  - {weeks: [1, 2], boost: {ENG: 2, PLY: 2}}
+  - {weeks: [3, 6], boost: {COM: 2, ENG: 2}}
+  - {weeks: [7, 12], boost: {COM: 2, DLS: 2}}
+weights: {W_SHORT: 100, W_MAKE: 80, W_REPLACE: 60, W_EMPTY_DAY: 50, W_JOINT: 30, W_DOMAIN: 20, W_FAIR: 10, W_STABLE: 3, W_BEST: 3, W_LATE: 2, W_EXTRA: 40}
+solver: {max_seconds: 12, deterministic: 2}
+adaptation: {up_engaged_of_last: [3, 4], down_consecutive: 2, down_of_last: [1, 5], cooldown_days: 14, load_reduce_completion_pct: 50, load_reduce_pct: 20, stress_threshold: 4}
+# Noor's own rule, not a WHO rule: one more activity a day only after a month in which most of the plan was done.
+month_review: {weeks: 4, up_completion_pct: 60}

@@ -1,0 +1,12 @@
+# Support directory (FR-REF-06). NO number or address here is real: the Clinical Advisor must supply and verify
+# each entry (OQ-12). Entries without a recent `verified_at` are never shown.
+review_status: sample_unapproved
+max_age_days: {emergency: 90, helpline_mental_health: 90, helpline_child_protection: 90, other: 183}
+entries:
+  - {name: "PLACEHOLDER — emergency ambulance", type: emergency, city: all, phone: null, verified_at: null, verified_by: null}
+  - {name: "PLACEHOLDER — police", type: emergency, city: all, phone: null, verified_at: null, verified_by: null}
+  - {name: "PLACEHOLDER — mental health helpline", type: helpline_mental_health, city: all, phone: null, verified_at: null, verified_by: null}
+  - {name: "PLACEHOLDER — child protection helpline", type: helpline_child_protection, city: all, phone: null, verified_at: null, verified_by: null}
+  - {name: "PLACEHOLDER — developmental paediatrics clinic", type: developmental_paediatrics, city: lahore, phone: null, verified_at: null, verified_by: null}
+  - {name: "PLACEHOLDER — audiology clinic", type: audiology, city: karachi, phone: null, verified_at: null, verified_by: null}
+  - {name: "PLACEHOLDER — speech therapy clinic", type: speech_therapy, city: islamabad, phone: null, verified_at: null, verified_by: null}

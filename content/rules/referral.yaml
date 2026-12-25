@@ -1,0 +1,104 @@
+# Referral rules SAF-10..16 (§14.3). Sample thresholds, awaiting the Clinical Advisor (OQ: SAF-13/16 calibration).
+# SAF-17/18 (adult crisis, safeguarding) are text rules: see text_safety.yaml.
+# `always_full`: shown in full even when the child is already in therapy (FR-REF-09).
+review_status: sample_unapproved
+version: 1
+rules:
+  - code: SAF-10
+    tier: PROMPT
+    card: regression
+    always_full: true
+    when: {or: [{"==": [{var: D.lost_words_or_skills}, "yes"]}, {"==": [{var: confirmed_regression}, true]}]}
+    tests:
+      - {facts: {D.lost_words_or_skills: "yes"}, fires: true}
+      - {facts: {confirmed_regression: true}, fires: true}
+      - {facts: {D.lost_words_or_skills: "no", confirmed_regression: false}, fires: false}
+      - {facts: {D.lost_words_or_skills: unknown}, fires: null}
+  - code: SAF-11
+    tier: PROMPT
+    card: name
+    when: {and: [{">=": [{var: age_months}, 12]}, {"==": [{var: D.responds_to_name}, rarely]}]}
+    tests:
+      - {facts: {age_months: 24, D.responds_to_name: rarely}, fires: true}
+      - {facts: {age_months: 24, D.responds_to_name: sometimes}, fires: false}
+      - {facts: {age_months: 11, D.responds_to_name: rarely}, fires: false}
+      - {facts: {age_months: 24}, fires: null}
+  - code: SAF-12
+    tier: PROMPT
+    card: gestures
+    when: {and: [{">=": [{var: age_months}, 14]}, {"==": [{var: uses_gestures}, "no"]}]}
+    tests:
+      - {facts: {age_months: 30, uses_gestures: "no"}, fires: true}
+      - {facts: {age_months: 30, uses_gestures: "yes"}, fires: false}
+      - {facts: {age_months: 30}, fires: null}
+  - code: SAF-13
+    tier: PROMPT
+    card: milestones
+    when: {and: [{"<=": [{var: age_months}, 60]}, {">=": [{var: milestones_not_yet}, 2]}]}
+    tests:
+      - {facts: {age_months: 24, milestones_not_yet: 2}, fires: true}
+      - {facts: {age_months: 60, milestones_not_yet: 3}, fires: true}
+      - {facts: {age_months: 61, milestones_not_yet: 3}, fires: false}
+      - {facts: {age_months: 24, milestones_not_yet: 1}, fires: false}
+      - {facts: {age_months: 24}, fires: null}
+  - code: SAF-13R
+    tier: ROUTINE
+    card: milestones_one
+    when: {and: [{"<=": [{var: age_months}, 60]}, {"==": [{var: milestones_not_yet}, 1]}]}
+    tests:
+      - {facts: {age_months: 24, milestones_not_yet: 1}, fires: true}
+      - {facts: {age_months: 24, milestones_not_yet: 2}, fires: false}
+      - {facts: {age_months: 24, milestones_not_yet: 0}, fires: false}
+  - code: SAF-14
+    tier: PROMPT
+    card: hearing
+    when:
+      and:
+        - or: [{"==": [{var: confirmed_hearing}, true]}, {"<=": [{var: communication_level}, 2]}, {"==": [{var: D.responds_to_name}, rarely]}]
+        - or: [{"==": [{var: K.hearing_tested}, "no"]}, {"==": [{var: K.hearing_tested}, unknown]}, {"==": [{var: K.hearing_tested}, yes_concern]}]
+    tests:
+      - {facts: {communication_level: 1, K.hearing_tested: "no"}, fires: true}
+      - {facts: {communication_level: 2, K.hearing_tested: unknown}, fires: true}
+      - {facts: {communication_level: 1, K.hearing_tested: yes_ok}, fires: false}
+      - {facts: {confirmed_hearing: false, communication_level: 4, D.responds_to_name: usually, K.hearing_tested: "no"}, fires: false}
+  - code: SAF-15
+    tier: URGENT
+    card: urgent_medical
+    always_full: true
+    when:
+      or:
+        - {"==": [{var: I.seizure_like_episodes}, "yes"]}
+        - {"==": [{var: I.wandering_or_bolting}, "yes"]}
+        - {"==": [{var: I.self_injury}, "yes"]}
+        - {"==": [{var: H.weight_or_growth_concern}, "yes"]}
+    tests:
+      - {facts: {I.seizure_like_episodes: "yes"}, fires: true}
+      - {facts: {I.self_injury: "yes"}, fires: true}
+      - {facts: {H.weight_or_growth_concern: "yes", I.seizure_like_episodes: "no"}, fires: true}
+      - {facts: {I.seizure_like_episodes: "no", I.wandering_or_bolting: "no", I.self_injury: "no", H.weight_or_growth_concern: "no"}, fires: false}
+      - {facts: {I.seizure_like_episodes: unknown, I.wandering_or_bolting: "no", I.self_injury: "no", H.weight_or_growth_concern: "no"}, fires: null}
+  - code: SAF-15P
+    tier: PROMPT
+    card: pain
+    always_full: true
+    when: {"==": [{var: I.aggression}, new]}
+    tests:
+      - {facts: {I.aggression: new}, fires: true}
+      - {facts: {I.aggression: long_standing}, fires: false}
+  - code: SAF-16
+    tier: PROMPT
+    card: combined
+    when:
+      at_least:
+        - 2
+        - {"==": [{var: E.shared_enjoyment}, rarely]}
+        - {"==": [{var: rare_eye_contact}, "yes"]}
+        - {"==": [{var: repeats_movements}, "yes"]}
+        - {"==": [{var: repeats_phrases}, "yes"]}
+        - {"==": [{var: strong_sensory}, true]}
+        - {and: [{">=": [{var: age_months}, 24]}, {"<=": [{var: communication_level}, 2]}]}
+    tests:
+      - {facts: {age_months: 30, communication_level: 1, E.shared_enjoyment: rarely}, fires: true}
+      - {facts: {repeats_movements: "yes", strong_sensory: true}, fires: true}
+      - {facts: {age_months: 30, communication_level: 1, E.shared_enjoyment: usually, rare_eye_contact: "no", repeats_movements: "no", repeats_phrases: "no", strong_sensory: false}, fires: false}
+      - {facts: {age_months: 23, communication_level: 1, E.shared_enjoyment: rarely, rare_eye_contact: "no", repeats_movements: "no", repeats_phrases: "no", strong_sensory: false}, fires: false}

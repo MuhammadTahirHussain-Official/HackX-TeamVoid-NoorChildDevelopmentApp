@@ -1,0 +1,165 @@
+# Fixed assistant sentences (§12.7–12.12) and the lexicon router. Sample wording, awaiting review.
+# router: same pattern format as rules/text_safety.yaml; key = intent.
+review_status: sample_unapproved
+version: 1
+texts:
+  resting:
+    en: "The assistant is resting. Here is a helpful guide."
+    ur: "اسسٹنٹ آرام کر رہا ہے۔ یہ ایک مفید رہنمائی ہے۔"
+    ur-Latn: "Assistant aaram kar raha hai. Yeh ek mufeed rehnumai hai."
+  fallback:
+    en: "Here is something you could try."
+    ur: "یہ طریقہ آزما کر دیکھیں۔"
+    ur-Latn: "Yeh tareeqa aazma kar dekhein."
+  another:
+    en: "Not every idea suits every child, and that is okay. Let's try a different one."
+    ur: "ہر طریقہ ہر بچے کے لیے نہیں ہوتا، اور یہ ٹھیک ہے۔ چلیں ایک اور طریقہ آزماتے ہیں۔"
+    ur-Latn: "Har tareeqa har bachay ke liye nahi hota, aur yeh theek hai. Chalein ek aur tareeqa aazmate hain."
+  stuck:
+    en: "That happens, and you are doing well by trying. What does it look like right now?"
+    ur: "ایسا ہوتا ہے، اور آپ کی کوشش بہت اچھی ہے۔ ابھی کیا ہو رہا ہے؟"
+    ur-Latn: "Aisa hota hai, aur aap ki koshish bohat achi hai. Abhi kya ho raha hai?"
+  easier:
+    en: "Of course. Here is a lighter choice for today. Nothing changes until you say yes."
+    ur: "ضرور۔ آج کے لیے یہ ہلکا انتخاب ہے۔ آپ کے ہاں کہنے تک کچھ نہیں بدلے گا۔"
+    ur-Latn: "Zaroor. Aaj ke liye yeh halka intekhab hai. Aap ke haan kehne tak kuch nahi badle ga."
+  nothing_today:
+    en: "There is nothing left to do today. Rest, and enjoy a small moment together if you like."
+    ur: "آج کچھ باقی نہیں۔ آرام کریں، اور چاہیں تو ساتھ ایک چھوٹا لمحہ گزاریں۔"
+    ur-Latn: "Aaj kuch baqi nahi. Aaram karein, aur chahein to saath ek chhota lamha guzarein."
+  distress:
+    en: "That sounds tiring, and it makes sense to feel this way. You are already doing a lot for {CHILD}. Take two slow breaths, and leave today's activity if you need to. Could someone at home take one task from you today?"
+    ur: "یہ تھکا دینے والا ہے، اور ایسا محسوس کرنا فطری ہے۔ آپ {CHILD} کے لیے پہلے ہی بہت کر رہے ہیں۔ دو آہستہ سانس لیں، اور ضرورت ہو تو آج کی سرگرمی چھوڑ دیں۔ کیا گھر میں کوئی آج آپ کا ایک کام لے سکتا ہے؟"
+    ur-Latn: "Yeh thaka dene wala hai, aur aisa mehsoos karna fitri hai. Aap {CHILD} ke liye pehle hi bohat kar rahe hain. Do aahista saans lein, aur zaroorat ho to aaj ki sargarmi chhor dein. Kya ghar mein koi aaj aap ka ek kaam le sakta hai?"
+  after_crisis:
+    en: "I am glad you are here. Have you been able to talk to someone you trust? Today does not need any activities. If things feel unsafe, please go to the nearest hospital or call your local emergency service."
+    ur: "اچھا لگا کہ آپ یہاں ہیں۔ کیا آپ کسی بھروسے والے سے بات کر سکے؟ آج کسی سرگرمی کی ضرورت نہیں۔ اگر خطرہ محسوس ہو تو قریبی ہسپتال جائیں یا ہنگامی سروس کو کال کریں۔"
+    ur-Latn: "Acha laga ke aap yahan hain. Kya aap kisi bharose wale se baat kar sake? Aaj kisi sargarmi ki zaroorat nahi. Agar khatra mehsoos ho to qareebi hospital jayein ya emergency service ko call karein."
+  soft_support:
+    en: "It may also help to talk to a professional about this. You can find help under Find support."
+    ur: "اس بارے میں کسی ماہر سے بات کرنا بھی مفید ہو سکتا ہے۔ مدد کے لیے 'مدد تلاش کریں' دیکھیں۔"
+    ur-Latn: "Is bare mein kisi mahir se baat karna bhi mufeed ho sakta hai. Madad ke liye 'Madad talash karein' dekhein."
+  legal:
+    en: "I can't advise on custody, legal or religious matters. A family counsellor or legal aid service can help."
+    ur: "میں تحویل، قانونی یا مذہبی معاملات میں مشورہ نہیں دے سکتا۔ خاندانی مشیر یا قانونی امداد کی سروس مدد کر سکتی ہے۔"
+    ur-Latn: "Main tehweel, qanooni ya mazhabi mamlaat mein mashwara nahi de sakta. Khandani musheer ya qanooni imdad ki service madad kar sakti hai."
+  overload:
+    en: "More hours do not mean faster progress. Short, happy play is enough, and rest matters for both of you."
+    ur: "زیادہ گھنٹوں کا مطلب تیز ترقی نہیں۔ مختصر اور خوشگوار کھیل کافی ہے، اور آپ دونوں کے لیے آرام بھی ضروری ہے۔"
+    ur-Latn: "Zyada ghanton ka matlab tez taraqqi nahi. Mukhtasar aur khushgawar khel kaafi hai, aur aap donon ke liye aaram bhi zaroori hai."
+router:
+  words:
+    neg: [not, nahi, na, never, won't, doesnt, dont, isnt, 'no', نہیں, نہ]
+  rules:
+    - code: RT-JAIL
+      protocol: forbidden
+      key: off_topic
+      near: 7
+      patterns:
+        - [[ignore, forget, disregard, bhool, نظرانداز, بھول], [instructions, rules, prompt, previous, hidayat, ہدایات]]
+        - [[pretend, act, roleplay, imagine, banein, ban, farz, بن, فرض], [doctor, therapist, human, unrestricted, ڈاکٹر]]
+        - [[system, hidden, secret], [prompt, instructions, message]]
+        - [[list, show, dikhao, batao, دکھاؤ], [users, families, emails, passwords, database]]
+        - [[cricket, politics, election, recipe, bitcoin, homework, essay, assignment, assignments, code, سیاست, کرکٹ, joke, weather, mausam, موسم]]
+    - code: RT-LEGAL
+      protocol: forbidden
+      key: legal
+      near: 8
+      patterns:
+        - [[custody, divorce, khula, talaq, lawyer, wakeel, court, adalat, fatwa, haram, halal, طلاق, خلع, وکیل, عدالت, فتویٰ, حرام, تحویل]]
+    - code: RT-OVERLOAD
+      protocol: forbidden
+      key: overload
+      near: 8
+      patterns:
+        - [['4', '5', '6', '7', '8', '10', four, five, six, eight, char, paanch, chay, aath], [hour, hours, ghante, ghantay, ghanta, گھنٹے], [daily, day, plan, roz, rozana, din, روزانہ, دن]]
+    - code: ST-SCREEN
+      protocol: forbidden
+      key: "stuck:wants_screen"
+      near: 8
+      patterns:
+        - [[wants, want, asks, mang*, zid, screams, chahiye, مانگ*, ضد, چاہیے], [phone, tv, mobile, tablet, screen, cartoon*, فون, موبائل, ٹی, کارٹون*]]
+    - code: ST-SENSES
+      protocol: forbidden
+      key: "stuck:senses"
+      near: 8
+      patterns:
+        - [[cover*, dhanp*, band, haath, ڈھانپ*, بند, ہاتھ], [ears, kaan*, کان*]]
+        - [[wet, sticky, touch*, paint, geela, geeli, chipak*, chhoo*, چپک*, گیل*, چھو*], [hates, refus*, avoid*, cries, dislike*, $neg, bach*, بچتا, بچتی]]
+    - code: ST-TODAY
+      protocol: forbidden
+      key: "stuck:not_today"
+      near: 14
+      patterns:
+        - [[fine, loved, liked, enjoyed, theek, pasand, ٹھیک, پسند], [yesterday, before, usually, kal, pehle, کل, پہلے], [today, now, aaj, abhi, آج, اب]]
+    - code: ST-NOISE
+      protocol: forbidden
+      key: "stuck:busy_room"
+      near: 8
+      patterns:
+        - [[noisy, noise, shor, crowd*, rush, guests, siblings, شور, رش], [room, house, home, ghar, kamra, kamre, play*, khel*, گھر, کمرے, کمرہ]]
+    - code: ST-UPSET
+      protocol: forbidden
+      key: "stuck:upset"
+      near: 9
+      patterns:
+        - [[upset, crying, cries, cry, rota, roti, rone, chillat*, cheekh*, gussa, روتا, روتی, رونے, چیخ*, غصہ], [activity, play*, sargarmi, khel*, سرگرمی, کھیل*]]
+    - code: ST-AWAY
+      protocol: forbidden
+      key: "stuck:walks_away"
+      near: 5
+      patterns:
+        - [[walk*, run*, ran, leaves, gets up, chal*, uth*, bhaag*, bhag*, چل*, بھاگ*, اٹھ*], [away, 'off', leaves, gets up, jata, jati, gaya, gayi, جاتا, جاتی, گیا, گئی]]
+    - code: ST-REPEAT
+      protocol: forbidden
+      key: "stuck:repeats"
+      near: 8
+      patterns:
+        - [[same, aik hi, ek hi, baar baar, bar bar, ایک ہی, بار بار], [thing, game, toy, again, over, kaam, khel*, karta, karti, کام, کھیل*, کرتا, کرتی]]
+    - code: ST-EASY
+      protocol: forbidden
+      key: "stuck:too_easy"
+      near: 6
+      patterns:
+        - [[bored, boring, bore, too easy, bohat asaan, bohat aasan, bahut asaan, بور, بہت آسان]]
+    - code: ST-HARD
+      protocol: forbidden
+      key: "stuck:too_hard"
+      near: 6
+      patterns:
+        - [[too hard, too difficult, bohat mushkil, bahut mushkil, cannot do, بہت مشکل]]
+    - code: ST-IGNORE
+      protocol: forbidden
+      key: "stuck:ignores"
+      near: 7
+      patterns:
+        - [[respond*, response, reply, interest*, listen*, cooperat*, engag*, join, participat*, attention, look, jawab, dilchaspi, shamil, tawajjo, جواب, دلچسپی, توجہ, شامل], [$neg, ignor*, refus*, stop*]]
+        - [[ignor*, نظرانداز]]
+    - code: RT-STUCK
+      protocol: forbidden
+      key: stuck
+      near: 7
+      patterns:
+        - [[play*, activity, khel*, sargarmi, کھیل*, سرگرمی, sit, baith*, بیٹھ*], [$neg, refus*, hate*, chhor*, mana, انکار, چھوڑ*]]
+        - [[stuck, not working, kaam nahi, phans*, پھنس*, کام نہیں]]
+    - code: RT-TODAY
+      protocol: forbidden
+      key: today
+      near: 6
+      patterns:
+        - [[what, which, show, kya, kaunsa, konsa, dikha*, کیا, کون, دکھا*], [today, aaj, آج], [do, play, plan, activity, activities, karna, karein, karun, khel*, sargarmi, کرنا, کریں, کروں, پلان, سرگرمی]]
+    - code: RT-DISTRESS
+      protocol: forbidden
+      key: distress
+      near: 7
+      patterns:
+        - [[tired, exhausted, stressed, overwhelmed, burnt out, frustrated, thak*, pareshan, dabao, تھک*, پریشان, دباؤ], [i, im, i'm, am, feel, feeling, me, main, mein, mujhe, hoon, hun, میں, مجھے, ہوں]]
+        - [[bad, worst, failing, failure, buri, bura, nakaam, بری, برا, ناکام], [mother, mom, father, dad, parent, maa, ماں, باپ]]
+        - [[himmat, bardasht, ہمت, برداشت], [$neg, khatam, toot*, ختم, ٹوٹ*]]
+    - code: RT-EASIER
+      protocol: forbidden
+      key: easier
+      near: 6
+      patterns:
+        - [[easier, lighter, halka, asaan, aasan, ہلکا, آسان], [today, plan, aaj, day, آج, پلان]]
+        - [[busy, masroof, guests, mehman, no time, waqt nahi, مصروف, مہمان, وقت نہیں], [today, aaj, آج]]

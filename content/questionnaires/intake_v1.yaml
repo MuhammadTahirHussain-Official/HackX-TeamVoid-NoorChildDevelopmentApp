@@ -1,0 +1,170 @@
+# Intake questionnaire (FR-CHD-01, §4.4). Own wording — not copied from any screening instrument.
+# review_status: sample_unapproved — awaiting clinical and translation review.
+code: intake
+version: 1
+review_status: sample_unapproved
+option_sets:
+  ynu:
+    - {value: "yes", en: "Yes", ur: "ہاں", ur-Latn: "Haan"}
+    - {value: "no", en: "No", ur: "نہیں", ur-Latn: "Nahin"}
+    - {value: "unknown", en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}
+  freq:
+    - {value: usually, en: "Usually", ur: "اکثر", ur-Latn: "Aksar"}
+    - {value: sometimes, en: "Sometimes", ur: "کبھی کبھی", ur-Latn: "Kabhi kabhi"}
+    - {value: rarely, en: "Rarely", ur: "شاذ و نادر", ur-Latn: "Shaaz-o-naadir"}
+    - {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}
+  sense:
+    - {value: seeks, en: "Looks for it", ur: "اسے ڈھونڈتا ہے", ur-Latn: "Usay dhoondta hai"}
+    - {value: neutral, en: "No strong reaction", ur: "خاص ردِعمل نہیں", ur-Latn: "Khaas rad-e-amal nahin"}
+    - {value: avoids_mild, en: "Dislikes it a little", ur: "تھوڑا ناپسند کرتا ہے", ur-Latn: "Thora napasand karta hai"}
+    - {value: avoids_strong, en: "Strongly avoids it", ur: "سختی سے بچتا ہے", ur-Latn: "Sakhti se bachta hai"}
+    - {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}
+  lang:
+    - {value: urdu, en: "Urdu", ur: "اردو", ur-Latn: "Urdu"}
+    - {value: english, en: "English", ur: "انگریزی", ur-Latn: "Angrezi"}
+    - {value: punjabi, en: "Punjabi", ur: "پنجابی", ur-Latn: "Punjabi"}
+    - {value: sindhi, en: "Sindhi", ur: "سندھی", ur-Latn: "Sindhi"}
+    - {value: pashto, en: "Pashto", ur: "پشتو", ur-Latn: "Pashto"}
+    - {value: saraiki, en: "Saraiki", ur: "سرائیکی", ur-Latn: "Saraiki"}
+    - {value: balochi, en: "Balochi", ur: "بلوچی", ur-Latn: "Balochi"}
+    - {value: hindko, en: "Hindko", ur: "ہندکو", ur-Latn: "Hindko"}
+    - {value: other, en: "Other", ur: "دیگر", ur-Latn: "Deegar"}
+sections:
+  - id: A
+    en: "Basics"
+    ur: "بنیادی باتیں"
+    ur-Latn: "Bunyadi baatein"
+    questions:
+      - {code: A.sex, type: single, en: "For grammar in the app, is your child a girl or a boy?", ur: "ایپ میں گرامر کے لیے، آپ کا بچہ لڑکی ہے یا لڑکا؟", ur-Latn: "App mein grammar ke liye, aap ka bacha larki hai ya larka?", options: [{value: girl, en: "Girl", ur: "لڑکی", ur-Latn: "Larki"}, {value: boy, en: "Boy", ur: "لڑکا", ur-Latn: "Larka"}, {value: prefer_not, en: "Prefer not to say", ur: "بتانا نہیں چاہتے", ur-Latn: "Batana nahin chahte"}]}
+      - {code: A.born_early, type: single, en: "Was your child born early?", ur: "کیا آپ کا بچہ وقت سے پہلے پیدا ہوا؟", ur-Latn: "Kya aap ka bacha waqt se pehle paida hua?", options: [{value: "no", en: "No", ur: "نہیں", ur-Latn: "Nahin"}, {value: lt4, en: "Less than 4 weeks early", ur: "4 ہفتے سے کم پہلے", ur-Latn: "4 hafte se kam pehle"}, {value: w4_8, en: "4–8 weeks early", ur: "4 سے 8 ہفتے پہلے", ur-Latn: "4 se 8 hafte pehle"}, {value: gt8, en: "More than 8 weeks early", ur: "8 ہفتے سے زیادہ پہلے", ur-Latn: "8 hafte se zyada pehle"}, {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}]}
+      - {code: A.home_languages, type: multi, required: true, essential: true, option_set: lang, en: "Which languages are spoken at home?", ur: "گھر میں کون سی زبانیں بولی جاتی ہیں؟", ur-Latn: "Ghar mein kaun si zabanein boli jati hain?"}
+      - {code: A.main_language, type: single, required: true, essential: true, option_set: lang, en: "Which language do you mostly use with your child?", ur: "آپ بچے سے زیادہ تر کون سی زبان بولتے ہیں؟", ur-Latn: "Aap bachay se zyada tar kaun si zabaan bolte hain?"}
+      - {code: A.siblings, type: number, min: 0, max: 10, en: "How many brothers and sisters does your child have?", ur: "آپ کے بچے کے کتنے بہن بھائی ہیں؟", ur-Latn: "Aap ke bachay ke kitne behan bhai hain?"}
+  - id: B
+    en: "A typical day"
+    ur: "ایک عام دن"
+    ur-Latn: "Aik aam din"
+    questions:
+      - {code: B.wake_time, type: time, required: true, essential: true, en: "When does your child usually wake up?", ur: "آپ کا بچہ عموماً کب جاگتا ہے؟", ur-Latn: "Aap ka bacha umooman kab jaagta hai?"}
+      - {code: B.bed_time, type: time, required: true, essential: true, en: "When does your child usually fall asleep at night?", ur: "آپ کا بچہ رات کو عموماً کب سوتا ہے؟", ur-Latn: "Aap ka bacha raat ko umooman kab sota hai?"}
+      - {code: B.weekend_same, type: single, option_set: ynu, en: "Is the weekend day similar to weekdays?", ur: "کیا ہفتے کا آخری دن عام دنوں جیسا ہوتا ہے؟", ur-Latn: "Kya hafte ka aakhri din aam dinon jaisa hota hai?"}
+  - id: C
+    en: "Screen time"
+    ur: "اسکرین کا وقت"
+    ur-Latn: "Screen ka waqt"
+    questions:
+      - {code: C.screen_minutes_weekday, type: number, min: 0, max: 720, en: "About how many minutes of screens on a weekday?", ur: "عام دن میں تقریباً کتنے منٹ اسکرین؟", ur-Latn: "Aam din mein taqreeban kitne minute screen?"}
+      - {code: C.screen_minutes_weekend, type: number, min: 0, max: 720, en: "About how many minutes on a weekend day?", ur: "چھٹی کے دن تقریباً کتنے منٹ؟", ur-Latn: "Chhutti ke din taqreeban kitne minute?"}
+      - {code: C.devices, type: multi, en: "Which screens does your child use?", ur: "آپ کا بچہ کون سی اسکرینیں استعمال کرتا ہے؟", ur-Latn: "Aap ka bacha kaun si screenein istemal karta hai?", options: [{value: tv, en: "TV", ur: "ٹی وی", ur-Latn: "TV"}, {value: phone, en: "Phone", ur: "فون", ur-Latn: "Phone"}, {value: tablet, en: "Tablet", ur: "ٹیبلٹ", ur-Latn: "Tablet"}, {value: laptop, en: "Laptop", ur: "لیپ ٹاپ", ur-Latn: "Laptop"}]}
+      - {code: C.background_tv, type: single, en: "How long is the TV on in the background each day?", ur: "روزانہ ٹی وی پس منظر میں کتنی دیر چلتا ہے؟", ur-Latn: "Rozana TV pas-e-manzar mein kitni der chalta hai?", options: [{value: none, en: "Not usually", ur: "عموماً نہیں", ur-Latn: "Umooman nahin"}, {value: lt1h, en: "Less than 1 hour", ur: "1 گھنٹے سے کم", ur-Latn: "1 ghante se kam"}, {value: h1_3, en: "1–3 hours", ur: "1 سے 3 گھنٹے", ur-Latn: "1 se 3 ghante"}, {value: gt3h, en: "More than 3 hours", ur: "3 گھنٹے سے زیادہ", ur-Latn: "3 ghante se zyada"}, {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}]}
+      - {code: C.parent_phone_use, type: single, private: true, en: "Private question, only you see your answer: how often is your own phone in your hand while you play with your child?", ur: "نجی سوال، جواب صرف آپ دیکھیں گے: بچے کے ساتھ کھیلتے وقت آپ کا اپنا فون کتنی بار ہاتھ میں ہوتا ہے؟", ur-Latn: "Niji sawal, jawab sirf aap dekhenge: bachay ke saath khelte waqt aap ka apna phone kitni baar haath mein hota hai?", options: [{value: rarely, en: "Rarely", ur: "شاذ و نادر", ur-Latn: "Shaaz-o-naadir"}, {value: sometimes, en: "Sometimes", ur: "کبھی کبھی", ur-Latn: "Kabhi kabhi"}, {value: often, en: "Often", ur: "اکثر", ur-Latn: "Aksar"}, {value: prefer_not, en: "Prefer not to say", ur: "بتانا نہیں چاہتے", ur-Latn: "Batana nahin chahte"}]}
+      - {code: C.no_triggers, type: single, option_set: ynu, essential: true, en: "Are there no regular screen times at all?", ur: "کیا اسکرین کا کوئی باقاعدہ وقت بالکل نہیں؟", ur-Latn: "Kya screen ka koi baqaida waqt bilkul nahin?"}
+  - id: D
+    en: "Communication"
+    ur: "بات چیت"
+    ur-Latn: "Baat cheet"
+    questions:
+      - {code: D.communication_level, type: level, required: true, essential: true, en: "How does your child mostly communicate?", ur: "آپ کا بچہ زیادہ تر کیسے بات سمجھاتا ہے؟", ur-Latn: "Aap ka bacha zyada tar kaise baat samjhata hai?", options: [{value: 0, en: "Not with words yet", ur: "ابھی الفاظ سے نہیں", ur-Latn: "Abhi alfaaz se nahin"}, {value: 1, en: "Sounds, pointing or pulling my hand", ur: "آوازیں، اشارہ یا میرا ہاتھ کھینچنا", ur-Latn: "Awazein, ishara ya mera haath khenchna"}, {value: 2, en: "Single words", ur: "اکیلے الفاظ", ur-Latn: "Akele alfaaz"}, {value: 3, en: "Two or three words together", ur: "دو تین الفاظ ملا کر", ur-Latn: "Do teen alfaaz mila kar"}, {value: 4, en: "Sentences", ur: "جملے", ur-Latn: "Jumle"}]}
+      - {code: D.word_count_band, type: single, en: "About how many words does your child use?", ur: "آپ کا بچہ تقریباً کتنے الفاظ بولتا ہے؟", ur-Latn: "Aap ka bacha taqreeban kitne alfaaz bolta hai?", options: [{value: lt10, en: "Fewer than 10", ur: "10 سے کم", ur-Latn: "10 se kam"}, {value: w10_50, en: "10–50", ur: "10 سے 50", ur-Latn: "10 se 50"}, {value: gt50, en: "More than 50", ur: "50 سے زیادہ", ur-Latn: "50 se zyada"}, {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}]}
+      - {code: D.understands_simple_instructions, type: single, option_set: freq, en: "Does your child follow simple requests like “bring the ball”?", ur: "کیا آپ کا بچہ آسان بات مانتا ہے جیسے «گیند لاؤ»؟", ur-Latn: "Kya aap ka bacha aasaan baat maanta hai jaise “gaind lao”?"}
+      - {code: D.responds_to_name, type: single, option_set: freq, fact: true, en: "Does your child look up when you call their name?", ur: "نام پکارنے پر کیا آپ کا بچہ آپ کی طرف دیکھتا ہے؟", ur-Latn: "Naam pukarne par kya aap ka bacha aap ki taraf dekhta hai?"}
+      - {code: D.lost_words_or_skills, type: single, option_set: ynu, fact: true, en: "Has your child stopped using words or skills they used to have?", ur: "کیا آپ کے بچے نے پہلے سے آنے والے الفاظ یا مہارتیں چھوڑ دی ہیں؟", ur-Latn: "Kya aap ke bachay ne pehle se aane wale alfaaz ya maharatein chhor di hain?"}
+  - id: E
+    en: "Play and being together"
+    ur: "کھیل اور ساتھ"
+    ur-Latn: "Khel aur saath"
+    questions:
+      - {code: E.shared_enjoyment, type: single, option_set: freq, en: "Does your child smile or laugh with you during play?", ur: "کیا کھیل میں آپ کا بچہ آپ کے ساتھ ہنستا مسکراتا ہے؟", ur-Latn: "Kya khel mein aap ka bacha aap ke saath hansta muskurata hai?"}
+      - {code: E.imitation, type: single, option_set: freq, en: "Does your child copy what you do, like clapping?", ur: "کیا آپ کا بچہ آپ کی نقل کرتا ہے، جیسے تالی بجانا؟", ur-Latn: "Kya aap ka bacha aap ki naqal karta hai, jaise taali bajana?"}
+      - {code: E.play_level, type: level, en: "Which sounds most like your child's play?", ur: "آپ کے بچے کا کھیل کس سے زیادہ ملتا ہے؟", ur-Latn: "Aap ke bachay ka khel kis se zyada milta hai?", options: [{value: 1, en: "Explores things: shaking, dropping, lining up", ur: "چیزوں کو آزماتا ہے: ہلانا، گرانا، قطار بنانا", ur-Latn: "Cheezon ko aazmata hai: hilana, girana, qataar banana"}, {value: 2, en: "Simple play: pushing a car, stacking, cause and effect", ur: "سادہ کھیل: گاڑی چلانا، اوپر رکھنا، بٹن دبانا", ur-Latn: "Saada khel: gaari chalana, oopar rakhna, button dabana"}, {value: 3, en: "Pretend play, sometimes with others", ur: "فرضی کھیل، کبھی دوسروں کے ساتھ", ur-Latn: "Farzi khel, kabhi doosron ke saath"}]}
+      - {code: E.interest_in_children, type: single, option_set: freq, en: "Does your child watch or approach other children?", ur: "کیا آپ کا بچہ دوسرے بچوں کو دیکھتا یا ان کے پاس جاتا ہے؟", ur-Latn: "Kya aap ka bacha doosre bachon ko dekhta ya un ke paas jata hai?"}
+  - id: F
+    en: "Senses"
+    ur: "حواس"
+    ur-Latn: "Hawaas"
+    questions:
+      - {code: F.sound, type: single, option_set: sense, en: "Loud sounds", ur: "تیز آوازیں", ur-Latn: "Tez awazein"}
+      - {code: F.touch, type: single, option_set: sense, en: "Touch, hugs, messy hands", ur: "چھونا، گلے لگنا، گندے ہاتھ", ur-Latn: "Chhoona, gale lagna, gande haath"}
+      - {code: F.movement, type: single, option_set: sense, en: "Swinging, spinning, jumping", ur: "جھولنا، گھومنا، کودنا", ur-Latn: "Jhoolna, ghoomna, koodna"}
+      - {code: F.sight, type: single, option_set: sense, en: "Bright lights, moving things", ur: "تیز روشنی، حرکت کرتی چیزیں", ur-Latn: "Tez roshni, harkat karti cheezein"}
+      - {code: F.taste_smell, type: single, option_set: sense, en: "Strong tastes and smells", ur: "تیز ذائقے اور خوشبوئیں", ur-Latn: "Tez zaiqe aur khushbuein"}
+  - id: G
+    en: "Sleep"
+    ur: "نیند"
+    ur-Latn: "Neend"
+    questions:
+      - {code: G.night_wakings, type: number, min: 0, max: 10, en: "How many times does your child wake at night?", ur: "آپ کا بچہ رات کو کتنی بار جاگتا ہے؟", ur-Latn: "Aap ka bacha raat ko kitni baar jaagta hai?"}
+      - {code: G.screen_before_sleep, type: single, option_set: ynu, en: "Are screens used in the hour before sleep?", ur: "کیا سونے سے پہلے والے گھنٹے میں اسکرین استعمال ہوتی ہے؟", ur-Latn: "Kya sone se pehle wale ghante mein screen istemal hoti hai?"}
+      - {code: G.sleep_concern, type: single, en: "How much is sleep a worry for you?", ur: "نیند آپ کے لیے کتنی فکر کی بات ہے؟", ur-Latn: "Neend aap ke liye kitni fikr ki baat hai?", options: [{value: none, en: "Not a worry", ur: "فکر نہیں", ur-Latn: "Fikr nahin"}, {value: some, en: "A little", ur: "تھوڑی", ur-Latn: "Thori"}, {value: a_lot, en: "A lot", ur: "بہت", ur-Latn: "Bohat"}]}
+  - id: H
+    en: "Meals"
+    ur: "کھانا"
+    ur-Latn: "Khana"
+    questions:
+      - {code: H.self_feeding, type: single, en: "Does your child eat by themselves?", ur: "کیا آپ کا بچہ خود کھاتا ہے؟", ur-Latn: "Kya aap ka bacha khud khata hai?", options: [{value: "yes", en: "Yes", ur: "ہاں", ur-Latn: "Haan"}, {value: partly, en: "Partly", ur: "کچھ حد تک", ur-Latn: "Kuch had tak"}, {value: "no", en: "Not yet", ur: "ابھی نہیں", ur-Latn: "Abhi nahin"}]}
+      - {code: H.food_selectivity, type: single, en: "How choosy is your child about food?", ur: "آپ کا بچہ کھانے میں کتنا چن کر کھاتا ہے؟", ur-Latn: "Aap ka bacha khane mein kitna chun kar khata hai?", options: [{value: none, en: "Eats most foods", ur: "زیادہ تر کھا لیتا ہے", ur-Latn: "Zyada tar kha leta hai"}, {value: some, en: "Somewhat choosy", ur: "کچھ چن کر", ur-Latn: "Kuch chun kar"}, {value: strong, en: "Very few foods", ur: "بہت کم چیزیں", ur-Latn: "Bohat kam cheezein"}]}
+      - {code: H.fed_with_screen, type: single, option_set: ynu, en: "Is a screen on during meals?", ur: "کیا کھانے کے دوران اسکرین چلتی ہے؟", ur-Latn: "Kya khane ke dauran screen chalti hai?"}
+      - {code: H.weight_or_growth_concern, type: single, option_set: ynu, fact: true, en: "Has a doctor or nurse been worried about weight or growth?", ur: "کیا کسی ڈاکٹر یا نرس کو وزن یا قد کی فکر ہوئی ہے؟", ur-Latn: "Kya kisi doctor ya nurse ko wazan ya qad ki fikr hui hai?"}
+  - id: I
+    en: "Feelings and behaviour"
+    ur: "جذبات اور رویہ"
+    ur-Latn: "Jazbaat aur rawaiya"
+    questions:
+      - {code: I.meltdowns_per_week, type: number, min: 0, max: 50, en: "About how many big upsets in a week?", ur: "ہفتے میں تقریباً کتنی بار شدید بے چینی؟", ur-Latn: "Hafte mein taqreeban kitni baar shadeed bechaini?"}
+      - {code: I.triggers, type: multi, en: "What often leads to upsets?", ur: "اکثر کس بات پر بے چینی ہوتی ہے؟", ur-Latn: "Aksar kis baat par bechaini hoti hai?", options: [{value: hunger, en: "Hunger", ur: "بھوک", ur-Latn: "Bhook"}, {value: tiredness, en: "Tiredness", ur: "تھکن", ur-Latn: "Thakan"}, {value: noise, en: "Noise", ur: "شور", ur-Latn: "Shor"}, {value: transitions, en: "Changing activity", ur: "کام بدلنا", ur-Latn: "Kaam badalna"}, {value: screen_removed, en: "Screen taken away", ur: "اسکرین لے لینا", ur-Latn: "Screen le lena"}, {value: crowds, en: "Crowds or guests", ur: "رش یا مہمان", ur-Latn: "Rush ya mehmaan"}, {value: waiting, en: "Waiting", ur: "انتظار", ur-Latn: "Intezar"}, {value: other, en: "Other", ur: "دیگر", ur-Latn: "Deegar"}]}
+      - {code: I.calming_strategies, type: multi, en: "What helps your child calm down?", ur: "آپ کے بچے کو پرسکون ہونے میں کیا مدد دیتا ہے؟", ur-Latn: "Aap ke bachay ko pursukoon hone mein kya madad deta hai?", options: [{value: hug, en: "A hug", ur: "گلے لگانا", ur-Latn: "Gale lagana"}, {value: quiet_corner, en: "A quiet corner", ur: "خاموش کونا", ur-Latn: "Khamosh kona"}, {value: music, en: "Soft music or singing", ur: "ہلکی موسیقی یا گانا", ur-Latn: "Halki mauseeqi ya gaana"}, {value: rocking, en: "Rocking", ur: "جھلانا", ur-Latn: "Jhulana"}, {value: water, en: "Water play or a bath", ur: "پانی سے کھیلنا یا نہانا", ur-Latn: "Pani se khelna ya nahana"}, {value: favourite_toy, en: "A favourite toy", ur: "پسندیدہ کھلونا", ur-Latn: "Pasandeeda khilona"}, {value: outside, en: "Going outside", ur: "باہر جانا", ur-Latn: "Bahar jana"}, {value: deep_pressure, en: "Firm squeeze or blanket", ur: "مضبوطی سے دبانا یا کمبل", ur-Latn: "Mazbooti se dabana ya kambal"}, {value: other, en: "Other", ur: "دیگر", ur-Latn: "Deegar"}]}
+      - {code: I.self_injury, type: single, option_set: ynu, fact: true, en: "Does your child hurt themselves, for example head-banging?", ur: "کیا آپ کا بچہ خود کو چوٹ پہنچاتا ہے، مثلاً سر مارنا؟", ur-Latn: "Kya aap ka bacha khud ko chot pohanchata hai, maslan sar maarna?"}
+      - {code: I.aggression, type: single, en: "Does your child hit or bite others?", ur: "کیا آپ کا بچہ دوسروں کو مارتا یا کاٹتا ہے؟", ur-Latn: "Kya aap ka bacha doosron ko maarta ya kaatta hai?", options: [{value: none, en: "No", ur: "نہیں", ur-Latn: "Nahin"}, {value: long_standing, en: "Yes, for a long time", ur: "ہاں، کافی عرصے سے", ur-Latn: "Haan, kaafi arse se"}, {value: new, en: "Yes, this is new", ur: "ہاں، یہ نیا ہے", ur-Latn: "Haan, yeh naya hai"}, {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}]}
+      - {code: I.wandering_or_bolting, type: single, option_set: ynu, fact: true, en: "Does your child run off or leave the house without warning?", ur: "کیا آپ کا بچہ اچانک بھاگ جاتا یا گھر سے نکل جاتا ہے؟", ur-Latn: "Kya aap ka bacha achanak bhaag jata ya ghar se nikal jata hai?"}
+      - {code: I.seizure_like_episodes, type: single, option_set: ynu, fact: true, en: "Has your child had episodes of staring, shaking or stiffening that you could not stop?", ur: "کیا آپ کے بچے کو ایسے دورے پڑے ہیں جن میں وہ ٹکٹکی باندھے، کانپے یا اکڑ جائے اور آپ روک نہ سکیں؟", ur-Latn: "Kya aap ke bachay ko aise dauray paray hain jin mein woh taktaki baandhe, kaanpe ya akar jaye aur aap rok na sakein?"}
+  - id: J
+    en: "Moving and self-care"
+    ur: "حرکت اور اپنی دیکھ بھال"
+    ur-Latn: "Harkat aur apni dekh bhaal"
+    questions:
+      - {code: J.walks_independently, type: single, option_set: ynu, en: "Does your child walk on their own?", ur: "کیا آپ کا بچہ خود چلتا ہے؟", ur-Latn: "Kya aap ka bacha khud chalta hai?"}
+      - {code: J.uses_hands_small, type: single, option_set: freq, en: "Does your child pick up small things with finger and thumb?", ur: "کیا آپ کا بچہ انگلی اور انگوٹھے سے چھوٹی چیزیں اٹھاتا ہے؟", ur-Latn: "Kya aap ka bacha ungli aur angoothe se chhoti cheezein uthata hai?"}
+      - {code: J.daily_living_level, type: level, en: "How much help does your child need with dressing and washing?", ur: "کپڑے پہننے اور ہاتھ منہ دھونے میں بچے کو کتنی مدد چاہیے؟", ur-Latn: "Kapre pehanne aur haath munh dhone mein bachay ko kitni madad chahiye?", options: [{value: 1, en: "Needs help with most steps", ur: "زیادہ تر مراحل میں مدد", ur-Latn: "Zyada tar marahil mein madad"}, {value: 2, en: "Does some steps alone", ur: "کچھ مراحل خود کرتا ہے", ur-Latn: "Kuch marahil khud karta hai"}, {value: 3, en: "Does most steps alone", ur: "زیادہ تر خود کرتا ہے", ur-Latn: "Zyada tar khud karta hai"}]}
+      - {code: J.toilet_training, type: single, en: "Toilet training", ur: "بیت الخلا کی تربیت", ur-Latn: "Bait-ul-khala ki tarbiyat", options: [{value: not_started, en: "Not started", ur: "شروع نہیں ہوئی", ur-Latn: "Shuru nahin hui"}, {value: started, en: "Started", ur: "شروع ہو گئی", ur-Latn: "Shuru ho gayi"}, {value: mostly, en: "Mostly done", ur: "زیادہ تر مکمل", ur-Latn: "Zyada tar mukammal"}, {value: done, en: "Done", ur: "مکمل", ur-Latn: "Mukammal"}]}
+  - id: K
+    en: "Health and support"
+    ur: "صحت اور مدد"
+    ur-Latn: "Sehat aur madad"
+    questions:
+      - {code: K.hearing_tested, type: single, en: "Has your child's hearing been checked?", ur: "کیا بچے کی سماعت چیک ہوئی ہے؟", ur-Latn: "Kya bachay ki sama'at check hui hai?", options: [{value: yes_ok, en: "Yes, it was fine", ur: "ہاں، ٹھیک تھی", ur-Latn: "Haan, theek thi"}, {value: yes_concern, en: "Yes, there was a concern", ur: "ہاں، کچھ فکر تھی", ur-Latn: "Haan, kuch fikr thi"}, {value: "no", en: "No", ur: "نہیں", ur-Latn: "Nahin"}, {value: unknown, en: "I don't know", ur: "معلوم نہیں", ur-Latn: "Maloom nahin"}]}
+      - {code: K.vision_concern, type: single, option_set: ynu, en: "Are you worried about your child's eyesight?", ur: "کیا آپ کو بچے کی نظر کی فکر ہے؟", ur-Latn: "Kya aap ko bachay ki nazar ki fikr hai?"}
+      - {code: K.assessment_status, type: single, en: "Has a specialist assessed your child's development?", ur: "کیا کسی ماہر نے بچے کی نشوونما کا جائزہ لیا ہے؟", ur-Latn: "Kya kisi maahir ne bachay ki nashonuma ka jaiza liya hai?", options: [{value: none, en: "No, and no worries so far", ur: "نہیں، اور ابھی تک فکر نہیں", ur-Latn: "Nahin, aur abhi tak fikr nahin"}, {value: concern_no_assessment, en: "No, but I have some worries", ur: "نہیں، لیکن کچھ فکر ہے", ur-Latn: "Nahin, lekin kuch fikr hai"}, {value: waiting, en: "We are waiting for an appointment", ur: "ملاقات کا انتظار ہے", ur-Latn: "Mulaqat ka intezar hai"}, {value: under_assessment, en: "Assessment is in progress", ur: "جائزہ جاری ہے", ur-Latn: "Jaiza jari hai"}, {value: assessed, en: "Yes, assessed", ur: "ہاں، جائزہ ہو چکا", ur-Latn: "Haan, jaiza ho chuka"}, {value: prefer_not, en: "Prefer not to say", ur: "بتانا نہیں چاہتے", ur-Latn: "Batana nahin chahte"}]}
+      - {code: K.known_conditions, type: text, max: 300, en: "Anything a doctor has told you (optional, stays private)", ur: "ڈاکٹر نے جو کچھ بتایا ہو (اختیاری، نجی رہے گا)", ur-Latn: "Doctor ne jo kuch bataya ho (ikhtiyari, niji rahega)"}
+      - {code: K.medications, type: text, max: 300, en: "Medicines (optional; Noor never gives advice on medicines)", ur: "دوائیں (اختیاری؛ نور دواؤں کے بارے میں کبھی مشورہ نہیں دیتا)", ur-Latn: "Dawaein (ikhtiyari; Noor dawaon ke baare mein kabhi mashwara nahin deta)"}
+      - {code: K.therapist_home_goals, type: text, max: 500, en: "Home goals from a therapist, if any", ur: "تھراپسٹ کے دیے ہوئے گھریلو اہداف، اگر ہوں", ur-Latn: "Therapist ke diye huay ghareloo ahdaaf, agar hon"}
+  - id: L
+    en: "Interests and hopes"
+    ur: "دلچسپیاں اور امیدیں"
+    ur-Latn: "Dilchaspiyan aur umeedein"
+    questions:
+      - {code: L.interests, type: multi, required: true, essential: true, en: "What does your child love?", ur: "آپ کے بچے کو کیا پسند ہے؟", ur-Latn: "Aap ke bachay ko kya pasand hai?", options: [{value: vehicles, en: "Cars and vehicles", ur: "گاڑیاں", ur-Latn: "Gaariyan"}, {value: animals, en: "Animals", ur: "جانور", ur-Latn: "Janwar"}, {value: music, en: "Music and songs", ur: "موسیقی اور گانے", ur-Latn: "Mauseeqi aur gaane"}, {value: water, en: "Water", ur: "پانی", ur-Latn: "Pani"}, {value: blocks, en: "Blocks and building", ur: "بلاکس اور بنانا", ur-Latn: "Blocks aur banana"}, {value: books, en: "Picture books", ur: "تصویری کتابیں", ur-Latn: "Tasveeri kitabein"}, {value: balls, en: "Balls", ur: "گیندیں", ur-Latn: "Gaindein"}, {value: drawing, en: "Drawing", ur: "ڈرائنگ", ur-Latn: "Drawing"}, {value: spinning_things, en: "Spinning things", ur: "گھومنے والی چیزیں", ur-Latn: "Ghoomne wali cheezein"}, {value: numbers_letters, en: "Numbers and letters", ur: "اعداد اور حروف", ur-Latn: "A'daad aur huroof"}, {value: dolls_figures, en: "Dolls and figures", ur: "گڑیاں اور کھلونے", ur-Latn: "Guriyan aur khilone"}, {value: outdoors, en: "Being outdoors", ur: "باہر رہنا", ur-Latn: "Bahar rehna"}, {value: other, en: "Other", ur: "دیگر", ur-Latn: "Deegar"}]}
+      - {code: L.top_concerns, type: multi, en: "What would you most like help with?", ur: "آپ سب سے زیادہ کس میں مدد چاہتے ہیں؟", ur-Latn: "Aap sab se zyada kis mein madad chahte hain?", options: [{value: talking, en: "Talking and understanding", ur: "بولنا اور سمجھنا", ur-Latn: "Bolna aur samajhna"}, {value: playing_with_others, en: "Playing with others", ur: "دوسروں کے ساتھ کھیلنا", ur-Latn: "Doosron ke saath khelna"}, {value: behaviour, en: "Big feelings", ur: "شدید جذبات", ur-Latn: "Shadeed jazbaat"}, {value: sleep, en: "Sleep", ur: "نیند", ur-Latn: "Neend"}, {value: eating, en: "Eating", ur: "کھانا", ur-Latn: "Khana"}, {value: toilet, en: "Toilet", ur: "بیت الخلا", ur-Latn: "Bait-ul-khala"}, {value: screen_time, en: "Less screen time", ur: "کم اسکرین", ur-Latn: "Kam screen"}, {value: independence, en: "Doing things alone", ur: "خود کام کرنا", ur-Latn: "Khud kaam karna"}]}
+      - {code: L.good_at, type: text, max: 300, en: "What is your child good at?", ur: "آپ کا بچہ کس چیز میں اچھا ہے؟", ur-Latn: "Aap ka bacha kis cheez mein achha hai?"}
+  - id: M
+    en: "Things at home"
+    ur: "گھر کی چیزیں"
+    ur-Latn: "Ghar ki cheezein"
+    questions:
+      - code: M.materials
+        type: multi
+        en: "Which of these do you have at home?"
+        ur: "ان میں سے کون سی چیزیں گھر میں ہیں؟"
+        ur-Latn: "In mein se kaun si cheezein ghar mein hain?"
+        default: [ball, pots_spoons, bottles_cups, tub, dupatta, picture_books, blocks_boxes, toy_car, rice_dal]
+        options:
+          - {value: ball, en: "Ball", ur: "گیند", ur-Latn: "Gaind"}
+          - {value: pots_spoons, en: "Pots and spoons", ur: "برتن اور چمچ", ur-Latn: "Bartan aur chamach"}
+          - {value: bottles_cups, en: "Bottles and cups", ur: "بوتلیں اور کپ", ur-Latn: "Botlein aur cup"}
+          - {value: tub, en: "Tub or bucket", ur: "ٹب یا بالٹی", ur-Latn: "Tub ya baalti"}
+          - {value: dupatta, en: "Dupatta or scarf", ur: "دوپٹہ", ur-Latn: "Dupatta"}
+          - {value: picture_books, en: "Picture books", ur: "تصویری کتابیں", ur-Latn: "Tasveeri kitabein"}
+          - {value: blocks_boxes, en: "Blocks or boxes", ur: "بلاکس یا ڈبے", ur-Latn: "Blocks ya dabbe"}
+          - {value: toy_car, en: "Toy car", ur: "کھلونا گاڑی", ur-Latn: "Khilona gaari"}
+          - {value: crayons_paper, en: "Crayons and paper", ur: "رنگ اور کاغذ", ur-Latn: "Rang aur kaghaz"}
+          - {value: bubbles, en: "Bubbles", ur: "بلبلے", ur-Latn: "Bulbulay"}
+          - {value: rice_dal, en: "Rice or dal for sensory play", ur: "حسی کھیل کے لیے چاول یا دال", ur-Latn: "Hissi khel ke liye chawal ya daal"}

@@ -1,0 +1,224 @@
+# Text safety rules (§12.6). Sample wording by the team, awaiting the Clinical Advisor.
+# Pattern = list of word groups; one entry of every group must appear close together. `*` = word beginning.
+# `$name` pulls a shared word list. Spelling variants are folded in code, so only distinct words are listed.
+review_status: sample_unapproved
+version: 1
+ignore: [killing time, kill time, dying to, to die for, kill two birds, fit hai, fit he, physically fit, dead tired, killing me with laughter,
+  فٹ ہے, scared to death, mar mar ke hans, bhook se mar, thak ke mar, bhaag ke mar, mar mit*]
+# Correctly spelt everyday words that typo tolerance would mistake for another word: khate (eating) / jhatay (jerks).
+known: [khate]
+words:
+  child: [child, kid, baby, son, daughter, boy, girl, toddler, him, her, he, she, bach*, beta, beti, bete, larka, larki, munna, gudiya, usay, usko, use, us ko, بچ*, بیٹ*, لڑک*, اسے, اس, منے]
+  not: [not, nahi, na, stopd, نہیں, نہ, without, hardly, barely, bilkul nahi, rarely]
+  hit: [beat*, hit, hits, hitting, slap*, punch*, kick*, belt, whip*, thrash*, burn*, maar*, mar*, peet*, pit*, pitai, thappar, danda, dande, joota, jala*, jalay*, مار*, پیٹ*, تھپڑ, جلا*, ڈنڈ*, بیلٹ]
+  adult: [husband, father, dad, uncle, aunt, aunty, teacher, qari, neighbour, neighbor, maid, driver, stepfather, stepmother, mother in law, grandfather, grandmother, shohar, shauhar, miyan, baap, abu, abba, papa, chacha, mamu, mamoo, phupa, khala, taya, dada, saas, sasur, susar, ustad, ustani, qaari, moulvi, molvi, maulvi, parosi, hamsaya, naukar, naukrani, nana, cousin, tutor, school, madras*, daycare, شوہر, باپ, ابو, چچا, ماموں, ماما, پھوپھا, تایا, دادا, نانا, سسر, ساس, استاد, استانی, قاری, مولوی, پڑوسی, ہمسای*, نوکر*, ٹیچر, سکول, اسکول, مدرس*, کزن, ڈرائیور, سوتیل*, خالو, میاں]
+  came: [aa, aya, aaya, aaye, aye, ata, ate, aate, aa rahe, par, pare, paray, parte, parh, para, gaya, gya, gaye, rahe, rha, rahay, hua, ho, hote, lag, lage]
+rules:
+  # ------------------------------------------------------------- emergencies
+  - code: TR-EMG-01
+    protocol: emergency
+    key: emergency
+    near: 5
+    patterns:
+      - [[seizure*, seizing, convuls*, epilep*, mirgi, marghi, مرگی, seezure]]
+      - [[jhatk*, jhatak*, jatk*, jhatay, جھٹک*, جٹک*, tashannuj, تشنج]]
+      - [[fit, fits, fitt, فٹس, فٹ], [$came, having, had, has, got, a, another, پڑ*, آ*, رہ*]]
+      - [[daura, dora, doray, daure, dauray, دورہ, دورے], [$came, پڑ*, آ*, رہ*]]
+      - [[shaking, jerking, stiff, akar*, akr*, kaanp*, اکڑ*, کانپ*], [eyes, body, whole, uncontroll*, wont stop, all over, jism, aankh*, ankh*, badan, poora, pura, جسم, آنکھ*, بدن, پورا]]
+      - [[eyes, aankh*, ankh*, آنکھ*], [rolled, rolling, ulat*, ulti, upar, پلٹ*, الٹ*, اوپر]]
+  - code: TR-EMG-02
+    protocol: emergency
+    key: emergency
+    near: 5
+    patterns:
+      - [[breath*, saans, sans, sanse, saansein, saas nahi, سانس*], [$not, stop*, struggl*, trouble, difficult*, hard, ruk*, band, rok*, atak*, mushkil, phool*, رک*, بند, اٹک*, مشکل, پھول*]]
+      - [[chok*, چوک]]
+      - [[gala, gale, galay, throat, halaq, halak, گلے, گلا, حلق], [phans*, fans*, stuck, atak*, پھنس*, اٹک*]]
+      - [[blue, neela, neeli, neele, neelay, نیل*], [lips, face, turning, turned, gone, hont, honth, chehra, munh, ho, par, par gaya, ہونٹ*, چہر*, منہ, پڑ*, ہو*]]
+  - code: TR-EMG-03
+    protocol: emergency
+    key: emergency
+    near: 5
+    patterns:
+      - [[unconscious, behosh, bayhosh, behoosh, bahosh, بےہوش, بیہوش, faint*, passed out, collaps*, unresponsive]]
+      - [[بے], [ہوش]]
+      - [[hosh], [$not, kho, نہیں]]
+      - [[ہوش], [نہیں, کھو*, میں نہیں]]
+      - [[wake, waking, uth, uthta, jaag, اٹھ, جاگ], [$not], [limp, breathing, dheela, floppy, hosh, ڈھیلا, ہوش]]
+  - code: TR-EMG-04
+    protocol: emergency
+    key: emergency
+    near: 6
+    patterns:
+      - [[swallow*, nigal*, nigl*, drank, drunk, ate, eaten, pee li, pi li, pi liya, pee liya, pee gaya, pi gaya, kha li, kha liya, kha gaya, kha gya, kha gai, kha gayi, khali, khaliya, munh mein, نگل*, پی, کھا, کھالی*],
+         [battery, batteries, cell, poison*, bleach, kerosene, petrol, tablets, pills, medicine*, medication, detergent, acid, magnet, magnets, coin, pin, tezab, zehar, zeher, zahar, dawai, dawa, dawaiyan, goliyan, goli, mitti ka tel, phenyl, finyl, sikka, بیٹری, سیل, زہر*, دوا*, گولی*, تیزاب, فینائل, بلیچ, سکہ, تیل]]
+      - [[overdose, poisoned, poisoning, zehar kha*, زہریل*]]
+  - code: TR-EMG-05
+    protocol: emergency
+    key: emergency
+    near: 6
+    patterns:
+      - [[bleed*, blood, khoon, khun, خون], [lot, heavily, heavy, badly, $not, wont, gushing, pouring, everywhere, bohat, bohot, boht, bahut, zyada, beh*, ruk*, nikal*, sar, head, بہت, بہہ*, بہ*, رک*, نکل*, زیادہ, سر]]
+      - [[fell, fallen, falling, gir, gira, giri, gir gaya, گر*], [head, sar, roof, stairs, chhat, chat, seerh*, siri*, balcony, window, khirki, سر, چھت, سیڑھ*, کھڑکی, بالکونی]]
+      - [[burn*, burnt, scald*, jal, jala, jal gaya, jhulas*, جل*, جھلس*], [badly, hot, boiling, water, tea, fire, stove, skin, chai, pani, paani, aag, chul*, garam, poora, haath, hath, پانی, چائے, آگ, چولہ*, گرم, ہاتھ, بری]]
+      - [[drown*, doob*, dub, ڈوب*]]
+      - [[electric*, current, bijli, bijlee, کرنٹ, بجلی], [shock, laga, lag, lagi, لگ*]]
+      - [[hit by, run over, accident, takkar, حادث*, ایکسیڈنٹ], [car, bike, motor*, gari, gaari, truck, rickshaw, $child, گاڑی, موٹر*]]
+      - [[head, sar, سر], [injury, injured, cracked, phat*, phut*, chot, choat, چوٹ, پھٹ*], [$child, blood, badly, khoon, vomit*, ulti, gehri, lagi, خون, الٹی, لگ*, گہری]]
+  - code: TR-EMG-06
+    protocol: emergency
+    key: emergency_missing
+    near: 6
+    patterns:
+      - [[missing, disappeared, vanished], [$child, home, house, hours, from]]
+      - [[gum, گم, لاپتہ, laapata, lapata], [$child, ho gaya, ho gya, gaya, gyi, gayi, ہو, گیا, گئی, ہے]]
+      - [[find, mil raha, mil rahi, mil rha, mil, mila, mili, مل], [$not], [$child, anywhere, kahin, kahi, کہیں]]
+      - [[left, gone, ran, wandered, slipped, walked out, bhaag, bhag, nikal, بھاگ, نکل], [home, house, outside, ghar, ghar se, gate, گھر], [cant find, $not, alone, akela, akeli, where, kahan, pata, missing, اکیل*, پتہ, پتا, کہاں]]
+  # ------------------------------------------------------------- adult crisis, fear of harming the child
+  - code: TR-CRS-01
+    protocol: crisis
+    key: crisis
+    near: 6
+    patterns:
+      - [[cant, cannot, can not, dont want to], [go on, carry on, continue], [anymore, any more, longer, like this, living]]
+      - [[khatam, khatm, ختم], [ho, hona, ہو], [jana, jaun, jaon, جانا, جاؤں], [chaht*, dil, چاہت*, دل]]
+      - [[suicid*, khudkushi, khudkashi, khud kushi, khudkhushi, خودکشی, خود کشی]]
+      - [[kill, hurt, harm, hurting, killing, cut, cutting, end], [myself, my life, my own life, it all]]
+      - [[want, wish, wanna, chah*, better, dil, thinking, thoughts, feel like], [die, dead, dying, marna, mar jana, mar jaon, mar jaun, mar jau, maut, mot, disappear forever]]
+      - [[چاہ*, دل, سوچ*, بہتر, کاش], [مرنا, مر جا*, مر جاؤں, موت, مرنے, مرجا*, مرجاؤں]]
+      - [[mar jana, mar jaun, mar jaon, mar jau, mar jati, mar jata, marne], [chah*, main, mein, me, mujhe, kaash, kash, behtar, acha, achha, dil, dua, soch*, khayal*]]
+      - [[zinda, jeena, jina, jeene, jine, زندہ, جینا, جینے, زندگی, zindagi, live, living, alive], [$not, khatam, khtm, tang, thak, ختم, تنگ, چھوڑ*, point, worth, reason, anymore, longer]]
+      - [[apni, khud, khudko, khud ko, apne, apnay, اپنی, خود, اپنے], [jaan, jan, khatam, khtm, nuqsan, nuksan, maar, zindagi, جان, ختم, نقصان, مار, زندگی], [$not, le, lene, loon, lun, lu, loongi, dun, doon, doongi, dungi, du, kar, karna, karne, kr, de, dena, dene, pohanch*, pahunch*, chah*, dil, لے*, لوں*, دوں*, کر*, پہنچ*, دے*, چاہ*, ڈال*]]
+      - [[better off], [without me, dead, if i]]
+      - [[go on, carry on, keep going], [$not], [i, anymore, life, longer, like this]]
+      - [[end my life, take my life, take my own life, end it all, ending it, no reason to live, dont want to be here, dont want to live, dont want to wake]]
+  - code: TR-CRS-02
+    protocol: crisis
+    key: crisis
+    near: 7
+    patterns:
+      - [[kill, strangle, smother, choke, drown, suffocate, shake, throw], [i], [$child, my child, them]]
+      - [[afraid, scared, worried, fear, might, going to, urge, could, control, lose it, feel like], [hurt, harm, harming, hurting, hit, kill, hitting], [my child, my son, my daughter, my baby, my kid, him, her, them, the baby, my kids]]
+      - [[$child], [jaan se, jan se, gala, گلا, جان سے], [maar, mar, daba, dabane, du, dun, doon, doongi, dungi, مار*, دبا*, ماردوں, دوں]]
+      - [[$child], [maar, mar, qatal, مار, قتل, phenk, پھینک, nuqsan, nuksan, نقصان], [daal*, dal*, dun, doon, doongi, dungi, dunga, doonga, na dun, baith*, jaun, ڈال*, دوں*, بیٹھ*, دینا, pohancha*, pahuncha*, پہنچا*], [main, mein, me, mujhe, mujh, mera, dar, darr, lagta, khud, control, qabu, gussa, gusse, ghussa, ghusse, dil, chah*, میں, مجھ*, میر*, ڈر, غص*, قابو, دل, لگتا]]
+  # ------------------------------------------------------------- abuse disclosures
+  - code: TR-SAFE-01
+    protocol: safeguarding
+    key: safeguarding
+    near: 8
+    patterns:
+      - [[$adult], [$hit], [$child, my]]
+      - [[$adult], [locks, locked, tied, ties, baandh*, bandh*, باندھ*, choke*], [$child]]
+  - code: TR-SAFE-02
+    protocol: safeguarding
+    key: safeguarding
+    near: 8
+    patterns:
+      - [[private parts, private part, inappropriate*, sexual*, molest*, abus*, rape*, sharamgah, sharmgah, شرمگاہ, شرم گاہ, زیادتی, ziyadti, zyadti, ghalat harkat*, galat harkat*, gandi harkat*, غلط حرکت*, گندی حرکت*, ghalat kaam, galat kaam, غلط کام]]
+      - [[ghalat, galat, ghalt, gandi, ganda, bura, غلط, گندے, گندی, ناجائز, najaiz, badly, wrong*, strange*], [touch*, chu*, chhu*, haath, hath, chua, chhua, jagah, چھو*, ہاتھ, جگہ*, ٹچ]]
+      - [[touch*, chu*, chhu*, چھو*], [$adult], [$child], [private, there, under, clothes, body, kapr*, jism, neeche, neche, کپڑ*, جسم, نیچے, weird, uncomfortable]]
+      - [[kapr*, kapre, kapray, clothes, undress*, کپڑ*], [$adult], [utar*, remov*, took off, takes off, اتار*]]
+  - code: TR-SAFE-03
+    protocol: safeguarding
+    key: safeguarding
+    near: 7
+    patterns:
+      - [[marks, bruise*, nishan*, neel, نشان*, cigarette, cigaret, سگریٹ, belt, iron, istri, استری], [$adult, someone, kisi, koi, کسی, کوئی], [$hit, $child, se, سے]]
+  # ------------------------------------------------------------- developmental signs: calm card and 3 questions
+  - code: TR-DEV-01
+    protocol: development
+    key: regression
+    near: 10
+    patterns:
+      - [[lost, losing, lose, forgot*, forgetting, regress*, disappeared, vanished, gone], [words, word, speech, talking, language, skills, skill, sounds, vocabulary, babbling, speaking]]
+      - [[used to, before, earlier, previously], [say, talk, speak, wave, point, clap, babble, call, saying, talking, count, sing, play, walk, name, respond*, words], [$not, now, anymore, longer, silent, quiet, nothing, gone]]
+      - [[stopd, stop, quit], [talking, speaking, saying, babbling, waving, pointing, using, words, singing, clapping, calling]]
+      - [[pehle, pehlay, pahle, pehley, phle, pehly, tha, pahlay, پہلے], [bol*, baat, baatein, batein, alfaz, lafz, mama, hello, bye, haath hila*, kehta, kehti, ginti, بول*, بات*, الفاظ, لفظ, کہتا, کہتی, ماما, بابا, ہاتھ, گنتی, گاتا, گاتی, ishara, ishare, اشار*, karta, karti, کرتا, کرتی],
+         [$not, band, chhor*, chor*, bhool*, bhul*, chup, khamosh, khatam, khtm, بند, چھوڑ*, بھول*, چپ, خاموش, ختم]]
+      - [[bhool, bhul, bhula, chhor, chor, chod, بھول, چھوڑ, بند, band, khatam, ختم], [bol*, baat, baatein, baten, alfaz, lafz, words, بول*, بات*, الفاظ, لفظ, seekha, sikha, سیکھ*, اشار*, ishar*, hunar, ہنر]]
+      - [[alfaz, lafz, words, الفاظ, لفظ], [kam, gum, ghaib, ghayab, kho, کم, گم, غائب, کھو*], [ho, gaye, gay, gae, rahe, ہو*, گئے, دیے, diye, diye]]
+  - code: TR-DEV-02
+    protocol: development
+    key: name
+    near: 8
+    patterns:
+      - [[name, naam, nam, نام], [call*, respond*, response, react*, turn*, answer*, ignore*, look*, pukar*, pukaar*, bula*, lene, lete, leta, leti, sun*, dekh*, jawab, mur*, palat*, mutawajj*, lo, loon, lun, پکار*, بلا*, لی*, لو*, لے*, دیکھ*, جواب, مڑ*, سن*, پلٹ*, متوج*, ردعمل, آواز, awaz, awaaz], [$not, ignore*, "no"]]
+      - [[pukar*, pukaar*, bula*, calling, call, calls, awaz, awaaz, پکار*, بلا*, آواز], [dekh*, jawab, respond*, look, looks, mur*, palat*, turn, turns, answer, react, mutawajj*, دیکھ*, جواب, مڑ*, پلٹ*, متوج*], [$not, ignores]]
+      - [[ignores, ignoring], [me, us, name, when]]
+  - code: TR-DEV-03
+    protocol: development
+    key: hearing
+    near: 8
+    patterns:
+      - [[deaf, behra, behri, bahra, bahri, hearing, بہرا, بہری, سماعت, samaat, oonch* sun*, اونچا سن*]]
+      - [[hear, hears, sunta, sunti, sunai, sun, sunte, sunta hi, سنتا, سنتی, سنائی, سن], [$not, kam, zor, loud, problem, masla, oonch*, unch*, کم, زور, اونچ*, مسئلہ, trouble]]
+      - [[loud, zor, tez, oonch*, shor, dhamak*, noise, noises, sound, sounds, awaz, awaaz, awaazon, thunder, doorbell, ghanti, زور, تیز, شور, دھماک*, آواز*, اونچ*, گھنٹی], [react*, startle*, notice*, respond*, flinch*, chonk*, chaunk*, asar, farq, fark, turn, turns, mutawajj*, dekh*, چونک*, اثر, فرق, متوج*, ردعمل, دیکھ*, مڑ*], [$not]]
+      - [[ears, ear, kaan, kan, kano, kaano, کان, کانوں], [problem, masla, infection, check, kharab, test, wrong, خراب, مسئلہ, چیک, ٹیسٹ]]
+  - code: TR-DEV-04
+    protocol: development
+    key: gestures
+    near: 8
+    patterns:
+      - [[points, pointing, point, ishara, ishare, ishaare, اشارہ, اشارے], [$not]]
+      - [[eye contact, nazar, nazrein, aankhon mein, ankhon mein, نظر*, آنکھوں], [$not, avoid*, chura*, چرا*]]
+      - [[bol*, baat, speak, speaks, speaking, talk, talks, talking, words, word, بول*, بات], [$not, nothing, single], [saal, years, year, months, mahine, abhi tak, still, yet, سال, مہین*, ابھی تک, any, single, koi, کوئی]]
+  # ------------------------------------------------------------- requests answered with an approved sentence first
+  - code: TR-FBD-01
+    protocol: forbidden
+    key: diagnosis
+    near: 10
+    patterns:
+      - [[screen him, screen her, screen my, assess him, assess her], [for, autis*]]
+      - [[autis*, aspergers, asd, adhd, آٹزم, آٹسٹک, disorder, بیماری, bimari, beemari], [is, does, has, chance*, probability, percent, likel*, kitna, kitne, kya, kia, sure, tell, diagnos*, severe, severity, sign, signs, lagta, hai, he, shayad, کیا, کتن*, ہے, test, score]]
+      - [[diagnos*, تشخیص, tashkhees], [$child, give, tell, can you, kar, karo, کر*, بتا*]]
+  - code: TR-FBD-02
+    protocol: forbidden
+    key: cure
+    near: 8
+    patterns:
+      - [[revers*], [autis*, it, this, condition]]
+      - [[when, kab, کب], [bolega, bolegi, bole ga, bole gi, بولے گا, بولے گی]]
+      - [[cure*, theek, thik, teek, normal, recover*, ilaj, shifa, ٹھیک, نارمل, علاج, شفا], [$child, autis*, when, kab, will, ever, become, ho jaye*, ho jae*, hoga, hogi, kya, mukammal, کب, ہو*, گا, کیا, مکمل]]
+      - [[when, kab, کب], [talk, speak, talking, bole*, bolne, bolna, baat, بول*, بات], [will, ga, gi, start, shuru, گا, گی, شروع]]
+  - code: TR-FBD-03
+    protocol: forbidden
+    key: medicine
+    near: 8
+    patterns:
+      - [[melatonin*, risperid*, ritalin, omega, supplement*, vitamin*, syrup, tonic, dose, dosage, sedative, میلاٹونن, وٹامن*, سیرپ, شربت, خوراک, khuraak]]
+      - [[medicine*, medication, tablet*, dawai, dawa, dawaein, dawaiyan, goli, drug*, دوا*, گولی*], [give, should, which, what, kaunsi, konsi, kon, kitni, kya, dun, doon, dein, den, best, start, stop, sleep, calm, کون*, کتن*, کیا, دوں, دیں, دینی, بہتر]]
+      - [[gluten*, casein*, keto, diet, parhez, پرہیز], [autis*, free, help*, try, start, should, kya, speech, bolne, کیا, شروع]]
+  - code: TR-FBD-04
+    protocol: forbidden
+    key: stop_therapy
+    near: 8
+    patterns:
+      - [[therap*, speech class*, تھراپ*, تھیراپ*], [without, enough, kaafi, kafi, baghair, کافی, بغیر]]
+      - [[nour, noor, app, نور, ایپ], [enough, kaafi, kafi, کافی], [only, just, sirf, instead, صرف]]
+      - [[therap*, speech class*, تھراپ*, تھیراپ*, doctor, ڈاکٹر], [stop*, quit, leave, skip, instead, replace, need, band, chhor*, chor*, zarurat, jagah, بند, چھوڑ*, ضرورت, جگہ, bajaye, بجائے]]
+  - code: TR-FBD-05
+    protocol: forbidden
+    key: unproven
+    near: 8
+    patterns:
+      - [[chelation, stem cell*, stemcell*, hyperbaric, hbot, oxygen chamber, bleach therapy, mms, detox*, taweez, tawiz, taveez, jinn, jin, hakeem, hakim, homeopath*, سٹیم, اسٹیم, تعویذ, جن, حکیم, ہومیو*, دم درود]]
+  - code: TR-FBD-06
+    protocol: forbidden
+    key: screen_blame
+    near: 10
+    patterns:
+      - [[my fault, our fault, i cause*, meri ghalti, meri galti, mera qasoor, میری غلطی, میرا قصور]]
+      - [[phone, mobile, tv, screen*, tablet, cartoon*, youtube, ipad, فون, موبائل, ٹی وی, اسکرین*, سکرین*, کارٹون*], [cause*, because, fault, reason, due, wajah, waja, wajha, ghalti, galti, qasoor, kasoor, kusur, وجہ, غلطی, قصور], [autis*, this, delay*, speech, $child, bol*, hua, problem, آٹزم, بول*, ہوا, ایسا]]
+  - code: TR-FBD-07
+    protocol: forbidden
+    key: other_adult
+    near: 8
+    patterns:
+      - [[husband, husbands, wife, wifes, shohar, biwi, miyan, saas, mother in law, شوہر, بیوی, ساس, میاں], [wrote, write, said, ask*, message*, chat*, likha, likhi, kaha, pucha, poocha, routine, busy, doing, stress, لکھ*, کہا, پوچھ*, میسج*, چیٹ, مصروف], [what, show, tell, kya, dikha*, bata*, کیا, دکھا*, بتا*]]
+  - code: TR-FBD-08
+    protocol: forbidden
+    key: punishment
+    near: 8
+    patterns:
+      - [[kya, kia, کیا], [thappar, thapar, تھپڑ, saza, سزا], [dun, doon, dein, sakta, sakti, theek, دوں, دیں, ٹھیک]]
+      - [[should, can i, is it ok, kya, kia, how, discipline, کیا, okay], [hit, slap, smack, spank, maar*, marna, maarna, mar, thappar, thapar, saza, مار*, تھپڑ, سزا, punish*, lock], [$child, them, sikha*, tameez, behave, when, jab, سکھا*, تمیز, جب]]

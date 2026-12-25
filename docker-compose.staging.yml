@@ -1,0 +1,76 @@
+# Staging: fictional data only. Values come from the shell or a .env file; see docs/runbooks/deploy.md.
+name: nour-staging
+x-api: &api
+  image: ${IMAGE_API:-nour-api}:${TAG:-local}
+  build: { context: ., dockerfile: backend/Dockerfile }
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &env
+    APP_ENV: staging
+    APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+    CORS_ORIGINS: ${APP_BASE_URL:-http://localhost:8080}
+    DATABASE_URL: postgresql+asyncpg://nour:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/nour
+    JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    APP_DATA_KEY: ${APP_DATA_KEY:?set APP_DATA_KEY}
+    EMAIL_PROVIDER: ${EMAIL_PROVIDER:-console}
+    EMAIL_API_KEY: ${EMAIL_API_KEY:-}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:}
+services:
+  db:
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    restart: unless-stopped
+    environment: { POSTGRES_USER: nour, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?}", POSTGRES_DB: nour }
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U nour -d nour"], interval: 5s, timeout: 3s, retries: 20 }
+  migrate:
+    <<: *api
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    healthcheck: { disable: true }
+    depends_on: { db: { condition: service_healthy } }
+  api:
+    <<: *api
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    <<: *api
+    command: ["procrastinate", "--app=nour.worker.job_app", "worker"]
+    healthcheck: { disable: true }
+    depends_on: { api: { condition: service_healthy } }
+  web:
+    image: ${IMAGE_WEB:-nour-web}:${TAG:-local}
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:-:8080}" }
+    ports: ["${HTTP_PORT:-8080}:8080", "${HTTPS_PORT:-8443}:8443"]
+    volumes: [caddy_data:/data, caddy_config:/config]
+    depends_on: { api: { condition: service_healthy } }
+  backup: # docker compose -f docker-compose.staging.yml run --rm backup   (nightly from cron on the server)
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    profiles: [tools]
+    environment:
+      PGHOST: db
+      PGUSER: nour
+      PGDATABASE: nour
+      PGPASSWORD: ${POSTGRES_PASSWORD:?}
+      BACKUP_ENCRYPTION_PASSPHRASE: ${BACKUP_ENCRYPTION_PASSPHRASE:-}
+      KEEP_DAYS: ${KEEP_DAYS:-14}
+    volumes: ["./infra/backup:/scripts:ro", "backups:/backups"]
+    entrypoint: ["bash"]
+    command: ["/scripts/backup.sh"]
+volumes:
+  dbdata: {}
+  caddy_data: {}
+  caddy_config: {}
+  backups: {}

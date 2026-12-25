@@ -1,0 +1,39 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.tools/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+# node
+node_modules/
+frontend/build/
+frontend/.svelte-kit/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+# media and reports
+media/
+eval/reports/*.json
+backend/eval/reports/*.json
+*.log
+.DS_Store
+.coverage.json
+backend/.audit-requirements.txt
+
+finetune/models/
+*.gguf
+
+# fine-tuning downloads (large)
+colabDownloads/

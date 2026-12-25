@@ -1,0 +1,212 @@
+/* Design tokens: docs/UI_SPEC.md §2. RTL-first: logical properties only. */
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/noto-nastaliq-urdu-arabic-400.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+:root {
+  --c-primary: #1e56c8;
+  --c-primary-700: #163f94;
+  --c-primary-50: #eaf1fe;
+  --c-accent: #f5be2b;
+  --c-success: #2e9e5b;
+  --c-warn: #e58a1f;
+  --c-urgent: #c62828;
+  --c-text: #1b2540;
+  --c-muted: #5b6785;
+  --c-surface: rgba(255, 255, 255, 0.94);
+  --c-surface-solid: #ffffff;
+  --c-line: #e6ebf5;
+  --bg-gradient: linear-gradient(180deg, #fdfcfa 0%, #f6f8fd 100%);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-card: 0 1px 2px rgba(27, 37, 64, 0.04), 0 8px 24px rgba(27, 37, 64, 0.05);
+  --d-communication: #1e88e5;
+  --d-play: #f57c00;
+  --d-social: #8e24aa;
+  --d-motor: #43a047;
+  --d-selfcare: #00897b;
+  --d-regulation: #5c6bc0;
+  --d-routines: #f9a825;
+  --font-latin: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-urdu:
+    'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+    sans-serif;
+  --touch: 44px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  color-scheme: light;
+}
+
+:root.simple-mode {
+  --touch: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-latin);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-text);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  min-height: 100%;
+}
+
+html[lang='ur'] {
+  font-family: var(--font-urdu), var(--font-latin);
+  font-size: 18px;
+  line-height: 1.95;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--c-text);
+  line-height: 1.25;
+  margin-block: 0 var(--space-3);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.65rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+html[lang='ur'] h1,
+html[lang='ur'] h2,
+html[lang='ur'] h3 {
+  letter-spacing: 0;
+  line-height: 2.3; /* tall letters such as the kaaf were cut off at the top */
+}
+
+a {
+  color: var(--c-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.glass {
+  background: var(--c-surface);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--c-surface-solid);
+    backdrop-filter: none;
+  }
+}
+
+:root.low-end .glass {
+  background: var(--c-surface-solid);
+  backdrop-filter: none;
+}
+
+[dir='rtl'] .mirror {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  min-block-size: var(--touch);
+  border-radius: var(--radius-md);
+  border: 1px solid #cdd6e8;
+  padding-inline: var(--space-3);
+  background: #fff;
+  color: var(--c-text);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-block-end: var(--space-1);
+}
+
+.page {
+  max-inline-size: 720px;
+  margin-inline: auto;
+  padding: var(--space-4);
+  padding-block-end: 96px;
+}
+
+.stack > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: var(--c-muted);
+}
+
+/* A quiet action inside a row: clearly tappable, never competing with the main button. */
+.quiet-action {
+  min-block-size: var(--touch);
+  padding-inline: 0;
+  margin-inline-end: var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--c-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
