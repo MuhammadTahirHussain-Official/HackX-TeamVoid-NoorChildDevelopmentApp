@@ -37,7 +37,8 @@ def _windows(inp: PlannerInput, m: MemberIn, day: int) -> list[tuple[int, int]]:
 
 
 def check(inp: PlannerInput, slots: Sequence[SlotOut], *, from_day: int = 0) -> list[str]:
-    """Returns the broken rules; an empty list means the plan is valid."""
+    """Returns the broken rules; an empty list means the plan is valid. A rule about an adult names that adult, so a
+    clash of one adult never hides the same clash of another when two versions of a plan are compared."""
     bad: list[str] = []
     rules, child = inp.rules, inp.child
     people = {m.member_ref: m for m in inp.members}
@@ -91,7 +92,7 @@ def check(inp: PlannerInput, slots: Sequence[SlotOut], *, from_day: int = 0) -> 
             if not member.is_16_plus:
                 bad.append(f"lead under 16: {name}")
             if not any(a <= start and end <= b for a, b in _windows(inp, member, day)):
-                bad.append(f"lead is busy: {name}")
+                bad.append(f"lead is busy: {name} {ref}")
             load[ref] += s.minutes
             used_parts[ref].add((day, 0 if start < 720 else 1 if start < 1020 else 2))
             per_lead_day[ref, day].append(s)
@@ -115,16 +116,16 @@ def check(inp: PlannerInput, slots: Sequence[SlotOut], *, from_day: int = 0) -> 
         if m.employment in ("fulltime", "shift") and day < 5:
             most = min(most, int(cap["fulltime_workday_sessions"]))
         if len(today) > most or sum(s.minutes for s in today) > int(cap["minutes"]):
-            bad.append(f"too much for one adult on day {day}")
+            bad.append(f"too much for one adult: day {day} {ref}")
     for ref, minutes in load.items():
         free = [(d, w) for d in range(from_day, 7) for w in _windows(inp, people[ref], d)]
         total = sum(b - a for _, (a, b) in free)
         if 100 * minutes > (100 - int(rules["unscheduled_free_time_min_pct"])) * total:
-            bad.append("too little free time left")
+            bad.append(f"too little free time left: {ref}")
         edges = ((0, 720), (720, 1020), (1020, 1440))
         parts = {(d, i) for d, (a, b) in free for i, (lo, hi) in enumerate(edges) if a < hi and b > lo}
         if parts and not parts - used_parts[ref]:
-            bad.append("no rest day-part")
+            bad.append(f"no rest day-part: {ref}")
     n = len(slots)
     care = sum(
         len(s.member_refs) == 1 and people[s.member_refs[0]].household_role == "caregiver" for s in slots
