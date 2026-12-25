@@ -35,6 +35,7 @@ from nour.rules_engine.text_safety import LLM_OFF
 
 PER_DAY = Limit("day_adjust", 8, timedelta(hours=24))
 LATER = (60, 120, 240)  # minutes after the planned start: a real change, not a quarter of an hour
+STARTED = 120  # guests often come just when an activity should begin: it can still be changed this long
 NOTICE_MIN = 15  # a new start time leaves the adult at least this long
 # Used when no model can be reached. Order matters: a sick child always comes first.
 REASONS = (
@@ -104,9 +105,10 @@ class DayAdjustService(AssistantService):
         week = [s for s in await self.slots(plan.id) if s.slot_kind != MOMENT and s.status != "skipped"]
         seen = await self.visible_members(ctx.member)
         clock_now = now.strftime("%H:%M")
+        since = (now - timedelta(minutes=min(STARTED, now.hour * 60 + now.minute))).strftime("%H:%M")
         mine = [
             s for s in week
-            if s.date == now.date() and s.status == "planned" and s.start > clock_now and seen & set(s.member_ids)
+            if s.date == now.date() and s.status == "planned" and s.start >= since and seen & set(s.member_ids)
             and s.activity_id in self.lib.activities
         ]  # fmt: skip
         try:
@@ -148,7 +150,10 @@ class DayAdjustService(AssistantService):
             if ctx.member.is_guardian and len(slot.member_ids) == 1:
                 # The same hour if the other adult is free then, else the nearest time today when they are.
                 times = sorted(range(first + (-first) % 15, 24 * 60, 15), key=lambda m: abs(m - start))
-                hours = [slot.start, *(f"{m // 60:02d}:{m % 60:02d}" for m in times if m != start)]
+                hours = [
+                    *([slot.start] if slot.start > clock_now else []),
+                    *(f"{m // 60:02d}:{m % 60:02d}" for m in times if m != start),
+                ]
                 others = [(ref, mid) for ref, mid in ids.items() if mid not in slot.member_ids]
                 hand = next(
                     ((mid, at) for at in hours for ref, mid in others if fits(slot, member_refs=[ref], start=at)), None

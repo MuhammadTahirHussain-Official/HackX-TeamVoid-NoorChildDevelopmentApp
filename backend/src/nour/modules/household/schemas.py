@@ -118,6 +118,10 @@ class InviteOut(BaseModel):
     status: str
 
 
+class InviteListOut(InviteOut):
+    code: str | None  # only for the adult who made the invite
+
+
 class InviteCreatedOut(InviteOut):
     code: str
     link_path: str

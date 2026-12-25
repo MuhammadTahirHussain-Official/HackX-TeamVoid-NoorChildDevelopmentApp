@@ -163,7 +163,8 @@
     {:else if day === 0 && pack.has_plan && !pack.paused && now?.slots.length && done > 0}
       <p class="finished">{t('today.allDone')}</p>
     {/if}
-    {#if day === 0 && !pack.paused && !care.stale && now?.slots.some((s) => s.mine && s.activity_id && s.status === 'planned')}
+    <!-- Always there while a plan runs: the box itself says when nothing is left to change. -->
+    {#if pack.has_plan && !pack.paused}
       <Button variant="ghost" block onclick={() => (changing = true)} data-testid="day-open">
         {t('adjust.open')}
       </Button>

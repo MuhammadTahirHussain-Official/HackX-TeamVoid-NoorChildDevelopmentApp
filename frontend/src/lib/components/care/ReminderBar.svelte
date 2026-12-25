@@ -19,7 +19,9 @@
   async function look() {
     if (document.hidden || !navigator.onLine) return;
     const r = await rest<{ items: Item[] }>('GET', '/me/notifications');
-    if (r.data) item = r.data.items.find((i) => !i.read && fresh(i)) ?? null;
+    if (!r.data) return;
+    const open = r.data.items.filter((i) => !i.read && fresh(i));
+    item = open.find((i) => i.type === 'activity_due') ?? open[0] ?? null; // what is due now comes first
   }
   async function seen() {
     const id = item?.id;

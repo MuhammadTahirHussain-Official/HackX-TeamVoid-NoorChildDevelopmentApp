@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 from nour.config import get_settings
 from nour.core.clock import SystemClock
 from nour.core.db import Database
@@ -17,12 +19,13 @@ from nour.worker import job_app
 async def tick(timestamp: int) -> None:
     load_all_models()
     settings, now = get_settings(), SystemClock().now()
+    due = datetime.fromtimestamp(timestamp, UTC)  # the planned minute: a late start must not lose a round
     db = Database(settings.database_url)
     try:
         async with db.sessionmaker() as s:
-            if now.minute % 5 == 0:
+            if due.minute % 5 == 0:
                 await plan_nudges(s, now)
-            if (now.hour, now.minute) == (22, 10):  # 03:10 in Karachi
+            if (due.hour, due.minute) == (22, 10):  # 03:10 in Karachi
                 await purge_old(s, now)
             await dispatch(s, settings, now, make_email_sender(settings))
     finally:

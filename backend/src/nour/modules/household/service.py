@@ -8,7 +8,7 @@ the outcome never depends on the worker being up.
 
 from __future__ import annotations
 
-import secrets
+import hmac
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -22,6 +22,7 @@ from nour.config import Settings
 from nour.core import audit, crypto
 from nour.core.clock import Clock
 from nour.core.errors import ProblemError
+from nour.core.ids import new_id
 from nour.core.policy import Action, MemberView, Resource, can
 from nour.core.ratelimit import EXPORT_HOUSEHOLD, INVITE_ATTEMPT, INVITE_CREATE, RateLimiter
 from nour.modules.audit.models import AuditLog, DataRequest
@@ -91,8 +92,10 @@ def normalise_code(raw: str) -> str:
     return "".join(ch for ch in raw.upper() if ch.isalnum())
 
 
-def new_code() -> str:
-    return "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LEN))
+def invite_code(key: bytes, invite_id: uuid.UUID) -> str:
+    """Made from the invite's id with the server's secret key: it can be shown again, but the database never holds it."""
+    n = int.from_bytes(hmac.digest(key, b"invite-code:" + invite_id.bytes, "sha256"))
+    return "".join(CODE_ALPHABET[n // len(CODE_ALPHABET) ** i % len(CODE_ALPHABET)] for i in range(CODE_LEN))
 
 
 @dataclass
@@ -345,8 +348,10 @@ class HouseholdService:
         else:
             await self._check_capacity(ctx.household.id, guardian=guardian)
         self.limiter.hit(INVITE_CREATE, str(ctx.household.id))
-        code = new_code()
+        invite_id = new_id()
+        code = invite_code(crypto.data_key(self.settings), invite_id)
         invite = Invite(
+            id=invite_id,
             household_id=ctx.household.id,
             invited_by=ctx.member.id,
             channel=data.channel,
@@ -369,6 +374,12 @@ class HouseholdService:
         )
         await self.s.commit()
         return invite, code
+
+    def code_of(self, ctx: Ctx, invite: Invite) -> str | None:
+        """Only for the adult who made it: a guardian who is being removed must not find a way back in (§3.6)."""
+        code = invite_code(crypto.data_key(self.settings), invite.id)
+        known = invite.invited_by == ctx.member.id and crypto.token_hash(code) == invite.code_hash
+        return code if known else None
 
     async def list_invites(self, ctx: Ctx) -> list[Invite]:
         rows = await self.s.scalars(

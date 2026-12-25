@@ -666,7 +666,11 @@ class PlanService:
                     fresh = False
                     break
                 self.change_slot(slot, c)
-                fresh = fresh and (c["kind"] == "skip" or slot.start > local.strftime("%H:%M"))
+                begins = c["kind"] in (
+                    "later",
+                    "other",
+                )  # an easier one may replace what should just have started
+                fresh = fresh and (not begins or slot.start > local.strftime("%H:%M"))
                 slot.source = "day_adjust"
                 slot.row_version += 1
             week = [s for s in week if s.status != "skipped"]

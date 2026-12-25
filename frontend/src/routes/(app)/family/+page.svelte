@@ -13,8 +13,9 @@
   import EmptyState from '$components/EmptyState.svelte';
   import Sheet from '$components/Sheet.svelte';
   import AddMember from '$components/household/AddMember.svelte';
+  import InviteShare from '$components/household/InviteShare.svelte';
 
-  type Invite = Schemas['InviteOut'];
+  type Invite = Schemas['InviteListOut'];
   type Confirm = {
     kind: 'notice' | 'safety' | 'remove' | 'leave' | 'cancel' | 'object' | 'primary';
     member?: Member;
@@ -23,6 +24,9 @@
   let members = $state<Member[]>([]);
   let invites = $state<Invite[]>([]);
   let addOpen = $state(false);
+  let shared = $state<Invite | null>(null);
+  let shareOpen = $state(false);
+  let missing = $state(false);
   let confirm = $state<Confirm | null>(null);
   let confirmOpen = $state(false);
   let error = $state<string | null>(null);
@@ -49,14 +53,23 @@
   }
 
   onMount(load);
+  // However the box is closed (done, X, a tap beside it), a new invite is on the page afterwards.
+  let wasOpen = false;
+  $effect(() => {
+    if (wasOpen && !addOpen) void load();
+    wasOpen = addOpen;
+  });
 
   async function load() {
     if (!hid) return;
+    missing = false;
     const res = await api.GET('/api/v1/households/{hid}/members', { params: { path: { hid } } });
-    members = res.data ?? [];
+    if (res.data) members = res.data;
+    else missing = true;
     if (guardian) {
       const inv = await api.GET('/api/v1/households/{hid}/invites', { params: { path: { hid } } });
-      invites = inv.data ?? [];
+      if (inv.data) invites = inv.data;
+      else missing = true;
     }
   }
 
@@ -157,7 +170,10 @@
     <Button href="/routines" variant="ghost" data-testid="link-routines">{t('routine.title')}</Button>
   </nav>
 
-  {#if members.length === 0}
+  {#if missing}
+    <p role="alert">{t('error.generic')}</p>
+    <Button variant="ghost" onclick={load}>{t('common.retry')}</Button>
+  {:else if members.length === 0}
     <EmptyState title={t('common.loading')} />
   {/if}
   <ul class="members stack">
@@ -240,8 +256,22 @@
               {inv.proposed_name ?? t(`relationship.${inv.proposed_relationship}`)}
               <Badge tone="muted">{t('family.role.invited')}</Badge>
               <span class="muted small block">{t('invite.expires', { date: date(inv.expires_at) })}</span>
+              {#if !inv.code}<span class="muted small block">{t('invite.noLink')}</span>{/if}
             </span>
-            <Button variant="ghost" onclick={() => revoke(inv)}>{t('family.revoke')}</Button>
+            <span class="row">
+              {#if inv.code}
+                <Button
+                  onclick={() => {
+                    shared = inv;
+                    shareOpen = true;
+                  }}
+                  data-testid="invite-show"
+                >
+                  {t('invite.showLink')}
+                </Button>
+              {/if}
+              <Button variant="ghost" onclick={() => revoke(inv)}>{t('family.revoke')}</Button>
+            </span>
           </li>
         {/each}
       </ul>
@@ -273,12 +303,13 @@
       kinds={otherGuardians.length > 0 || members.some((m) => m.account_state === 'proxy')
         ? ['helper', 'offline']
         : undefined}
-      ondone={async () => {
-        addOpen = false;
-        await load();
-      }}
+      ondone={() => (addOpen = false)}
     />
   {/if}
+</Sheet>
+
+<Sheet bind:open={shareOpen} title={t('invite.showLink')}>
+  {#if shared?.code}<InviteShare code={shared.code} expiresAt={shared.expires_at} />{/if}
 </Sheet>
 
 <Sheet bind:open={confirmOpen} title={confirm ? t(`family.confirm.${confirm.kind}.title`) : ''}>

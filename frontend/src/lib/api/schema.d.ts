@@ -2493,8 +2493,8 @@ export interface components {
             /** Claims Member Id */
             claims_member_id?: string | null;
         };
-        /** InviteOut */
-        InviteOut: {
+        /** InviteListOut */
+        InviteListOut: {
             /**
              * Id
              * Format: uuid
@@ -2513,6 +2513,8 @@ export interface components {
             expires_at: string;
             /** Status */
             status: string;
+            /** Code */
+            code: string | null;
         };
         /** InvitePreviewOut */
         InvitePreviewOut: {
@@ -4290,7 +4292,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InviteOut"][];
+                    "application/json": components["schemas"]["InviteListOut"][];
                 };
             };
             /** @description Validation Error */

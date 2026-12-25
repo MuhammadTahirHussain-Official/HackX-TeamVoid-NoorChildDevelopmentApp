@@ -27,6 +27,7 @@ from nour.modules.household.schemas import (
     HouseholdPatch,
     InviteCreatedOut,
     InviteIn,
+    InviteListOut,
     InviteOut,
     InvitePreviewOut,
     LegalOut,
@@ -237,11 +238,16 @@ async def create_invite(hid: uuid.UUID, body: InviteIn, actor: ActorDep, service
     return InviteCreatedOut(**base.model_dump(), code=code, link_path=f"/join?code={code}")
 
 
-@router.get("/households/{hid}/invites", response_model=list[InviteOut])
-async def list_invites(hid: uuid.UUID, actor: ActorDep, service: Svc, response: Response) -> list[InviteOut]:
+@router.get("/households/{hid}/invites", response_model=list[InviteListOut])
+async def list_invites(
+    hid: uuid.UUID, actor: ActorDep, service: Svc, response: Response
+) -> list[InviteListOut]:
     response.headers.update(NO_STORE)
     ctx = await service.context(hid, actor.user, Action.INVITE_LIST)
-    return [invite_out(i, service) for i in await service.list_invites(ctx)]
+    return [
+        InviteListOut(**invite_out(i, service).model_dump(), code=service.code_of(ctx, i))
+        for i in await service.list_invites(ctx)
+    ]
 
 
 @router.delete("/households/{hid}/invites/{iid}", status_code=status.HTTP_204_NO_CONTENT)
